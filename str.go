@@ -396,8 +396,24 @@ func runStr(ctx context.Context, key, method string, extra Func, value any, args
 	return callStr(ctx, method, append([]any{s}, args...))
 }
 
+func unwrapValue(v reflect.Value) (reflect.Value, bool) {
+	for range 16 {
+		if !v.IsValid() || (v.Kind() != reflect.Pointer && v.Kind() != reflect.Interface) {
+			return v, true
+		}
+		if v.IsNil() {
+			return reflect.Value{}, true
+		}
+		v = v.Elem()
+	}
+	return reflect.Value{}, false
+}
+
 func checkSwapBudget(mapping any, subjectLen int) error {
-	v := reflect.ValueOf(mapping)
+	v, ok := unwrapValue(reflect.ValueOf(mapping))
+	if !ok {
+		return goblade.ErrLimit
+	}
 	if !v.IsValid() || v.Kind() != reflect.Map {
 		return nil
 	}
@@ -407,19 +423,28 @@ func checkSwapBudget(mapping any, subjectLen int) error {
 	if subjectLen > 0 && v.Len() > maxFilterBytes/subjectLen {
 		return goblade.ErrLimit
 	}
-	total := 0
+	total, keyBytes := 0, 0
 	iter := v.MapRange()
 	for iter.Next() {
-		if iter.Key().Kind() == reflect.String {
-			total += iter.Key().Len()
+		k, ok := unwrapValue(iter.Key())
+		if !ok {
+			return goblade.ErrLimit
 		}
-		if val := iter.Value(); val.IsValid() {
-			if val.Kind() == reflect.Interface {
-				val = val.Elem()
-			}
-			if val.IsValid() && val.Kind() == reflect.String {
-				total += val.Len()
-			}
+		kLen := 1
+		if k.IsValid() && k.Kind() == reflect.String {
+			kLen = k.Len()
+			total += kLen
+		}
+		keyBytes += max(1, kLen)
+		if subjectLen > 0 && keyBytes > maxFilterBytes/subjectLen {
+			return goblade.ErrLimit
+		}
+		val, ok := unwrapValue(iter.Value())
+		if !ok {
+			return goblade.ErrLimit
+		}
+		if val.IsValid() && val.Kind() == reflect.String {
+			total += val.Len()
 		}
 		if total > maxFilterBytes {
 			return goblade.ErrLimit

@@ -22,7 +22,7 @@ func compileTemplate(text string, namespaces map[string]string, all bool) (strin
 	}
 	s := sourceCompiler{text: text}
 	for i := 0; i < len(text) && s.err == nil; {
-		if next, ok := s.echoAt(i, all, '"'); ok {
+		if next, ok := s.echoAt(i, all, !all, '"'); ok {
 			i = next
 			continue
 		}
@@ -59,8 +59,10 @@ func compileTemplate(text string, namespaces map[string]string, all bool) (strin
 }
 
 // echoAt consumes an echo and records an edit only for an ordinary regular
-// echo. Escaped, raw and triple echoes keep their original expressions.
-func (s *sourceCompiler) echoAt(i int, rewrite bool, quote byte) (int, bool) {
+// echo. Escaped, raw and triple echoes keep their original expressions. When
+// commentOnly is true, an ordinary echo is rewritten only if it contains a
+// Blade comment whose line breaks goblade's echo transform would otherwise lose.
+func (s *sourceCompiler) echoAt(i int, rewrite, commentOnly bool, quote byte) (int, bool) {
 	t := s.text
 	if strings.HasPrefix(t[i:], "{{--") {
 		end := after(t, i+4, "--}}")
@@ -72,16 +74,16 @@ func (s *sourceCompiler) echoAt(i int, rewrite bool, quote byte) (int, bool) {
 	at := i
 	if byteAt(t, at) == '@' {
 		at++
-		rewrite = false
+		rewrite, commentOnly = false, false
 	}
 	var open, close string
 	switch {
 	case strings.HasPrefix(t[at:], "{{{"):
-		open, close, rewrite = "{{{", "}}}", false
+		open, close, rewrite, commentOnly = "{{{", "}}}", false, false
 	case strings.HasPrefix(t[at:], "{{"):
 		open, close = "{{", "}}"
 	case strings.HasPrefix(t[at:], "{!!"):
-		open, close, rewrite = "{!!", "!!}", false
+		open, close, rewrite, commentOnly = "{!!", "!!}", false, false
 	default:
 		return i, false
 	}
@@ -96,13 +98,13 @@ func (s *sourceCompiler) echoAt(i int, rewrite bool, quote byte) (int, bool) {
 	if end < 0 {
 		return len(t), true
 	}
-	if rewrite {
-		old := t[start:end]
+	old := t[start:end]
+	if rewrite || (commentOnly && strings.Contains(old, "{{--")) {
 		lowered, err := rewriteQuoted(old, quote)
 		if err != nil {
 			s.err = err
 		} else if lowered != old {
-			if diff := strings.Count(old, "\n") - strings.Count(lowered, "\n"); diff > 0 {
+			if diff := countLineBreaks(old) - countLineBreaks(lowered); diff > 0 {
 				lowered += strings.Repeat("\n", diff)
 			}
 			if s.out.Len()+start-s.copied+len(lowered) > maxFilterBytes {
@@ -151,7 +153,7 @@ func componentNameEnd(t string, start int, namespaces map[string]string) int {
 func (s *sourceCompiler) componentAttrs(i int) int {
 	t := s.text
 	for i < len(t) && s.err == nil {
-		if next, ok := s.echoAt(i, false, '"'); ok {
+		if next, ok := s.echoAt(i, false, false, '"'); ok {
 			i = next
 			continue
 		}
@@ -212,7 +214,7 @@ func (s *sourceCompiler) componentAttrs(i int) int {
 			quote = '\''
 		}
 		for i < len(t) && s.err == nil {
-			if next, ok := s.echoAt(i, rewrite, quote); ok {
+			if next, ok := s.echoAt(i, rewrite, false, quote); ok {
 				i = next
 				continue
 			}

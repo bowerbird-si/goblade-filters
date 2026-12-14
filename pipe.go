@@ -150,12 +150,27 @@ func Rewrite(s string) (string, error) {
 	return rewriteQuoted(s, '"')
 }
 
+func countLineBreaks(s string) int {
+	n := 0
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\r' {
+			if i+1 < len(s) && s[i+1] == '\n' {
+				i++
+			}
+			n++
+		} else if s[i] == '\n' {
+			n++
+		}
+	}
+	return n
+}
+
 func rewritePreservingLines(s string) (string, error) {
 	lowered, err := rewriteQuoted(s, '"')
 	if err != nil || lowered == s {
 		return lowered, err
 	}
-	if diff := strings.Count(s, "\n") - strings.Count(lowered, "\n"); diff > 0 {
+	if diff := countLineBreaks(s) - countLineBreaks(lowered); diff > 0 {
 		if len(lowered)+diff > maxFilterBytes {
 			return "", goblade.ErrLimit
 		}

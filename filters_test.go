@@ -307,10 +307,27 @@ func TestGateRegressions(t *testing.T) {
 
 	t.Run("diagnostic-line-preserved", func(t *testing.T) {
 		e := goblade.New(Extensions()...)
-		_, err := e.RenderString("{{\n x\n | upper\n }}\n{{ 1 + }}", map[string]any{"x": "hi"})
-		var ge *goblade.Error
-		if !errors.As(err, &ge) || ge.Line != 5 {
-			t.Fatalf("got err=%v (line=%v); want line 5", err, ge)
+		for _, tc := range []struct {
+			name string
+			tpl  string
+			want int
+		}{
+			{"lf", "{{\n x\n | upper\n }}\n{{ 1 + }}", 5},
+			{"comment", "{{ x {{-- a\nb\nc --}} | upper }}\n{{ 1 + }}", 4},
+			{"cr", "{{\r x\r | upper\r }}\r{{ 1 + }}", 5},
+		} {
+			_, err := e.RenderString(tc.tpl, map[string]any{"x": "hi"})
+			var ge *goblade.Error
+			if !errors.As(err, &ge) || ge.Line != tc.want {
+				t.Fatalf("%s (Engine): got err=%v (line=%v); want line %d", tc.name, err, ge, tc.want)
+			}
+			compiled, err := Precompile(goblade.Source{Text: tc.tpl})
+			if err != nil {
+				t.Fatalf("%s (Precompile): %v", tc.name, err)
+			}
+			if got := countLineBreaks(compiled); got != countLineBreaks(tc.tpl) {
+				t.Fatalf("%s (Precompile): line breaks = %d, want %d", tc.name, got, countLineBreaks(tc.tpl))
+			}
 		}
 	})
 
@@ -366,6 +383,16 @@ func TestGateRegressions(t *testing.T) {
 		}
 		if _, err := reg.Apply("swap", bigMap, big); !errors.Is(err, goblade.ErrLimit) {
 			t.Fatalf("swap: got %v, want ErrLimit", err)
+		}
+		if _, err := reg.Apply("swap", &bigMap, strings.Repeat("a", 10000)); !errors.Is(err, goblade.ErrLimit) {
+			t.Fatalf("swap pointer: got %v, want ErrLimit", err)
+		}
+		longKeys := make(map[string]string, 20)
+		for i := range 20 {
+			longKeys[fmt.Sprintf("%s%d", strings.Repeat("a", 1000), i)] = "v"
+		}
+		if _, err := reg.Apply("swap", longKeys, strings.Repeat("a", 10000)); !errors.Is(err, goblade.ErrLimit) {
+			t.Fatalf("swap long keys: got %v, want ErrLimit", err)
 		}
 	})
 }
