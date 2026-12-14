@@ -1,0 +1,1398 @@
+{
+  "filters": {
+    "reverse-multibyte": {
+      "php": {
+        "id": "reverse-multibyte",
+        "type": "string",
+        "bytes": "Y2Khww=="
+      },
+      "go": {
+        "kind": "text",
+        "text": "cbá"
+      },
+      "reason": "PHP's `reverse` is `strrev`, which reverses bytes and corrupts text that is not ASCII. The port reverses code points."
+    },
+    "reverse-emoji": {
+      "php": {
+        "id": "reverse-emoji",
+        "type": "string",
+        "bytes": "gJif8A=="
+      },
+      "go": {
+        "kind": "text",
+        "text": "😀"
+      },
+      "reason": "PHP's `reverse` is `strrev`, which reverses bytes and corrupts text that is not ASCII. The port reverses code points."
+    },
+    "currency-no-arguments": {
+      "php": {
+        "id": "currency-no-arguments",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::currency(), 0 passed and at least 1 expected"
+        }
+      },
+      "go": {
+        "kind": "arity",
+        "message": "Apply requires the value position"
+      },
+      "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    },
+    "date-no-arguments": {
+      "php": {
+        "id": "date-no-arguments",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::date(), 0 passed and at least 1 expected"
+        }
+      },
+      "go": {
+        "kind": "arity",
+        "message": "Apply requires the value position"
+      },
+      "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    },
+    "trim-no-arguments": {
+      "php": {
+        "id": "trim-no-arguments",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::trim(), 0 passed and exactly 1 expected"
+        }
+      },
+      "go": {
+        "kind": "arity",
+        "message": "Apply requires the value position"
+      },
+      "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    },
+    "substr-no-arguments": {
+      "php": {
+        "id": "substr-no-arguments",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::substr(), 0 passed and at least 2 expected"
+        }
+      },
+      "go": {
+        "kind": "arity",
+        "message": "Apply requires the value position"
+      },
+      "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    },
+    "ucfirst-no-arguments": {
+      "php": {
+        "id": "ucfirst-no-arguments",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::ucfirst(), 0 passed and exactly 1 expected"
+        }
+      },
+      "go": {
+        "kind": "arity",
+        "message": "Apply requires the value position"
+      },
+      "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    },
+    "lcfirst-no-arguments": {
+      "php": {
+        "id": "lcfirst-no-arguments",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::lcfirst(), 0 passed and exactly 1 expected"
+        }
+      },
+      "go": {
+        "kind": "arity",
+        "message": "Apply requires the value position"
+      },
+      "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    },
+    "reverse-no-arguments": {
+      "php": {
+        "id": "reverse-no-arguments",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::reverse(), 0 passed and exactly 1 expected"
+        }
+      },
+      "go": {
+        "kind": "arity",
+        "message": "Apply requires the value position"
+      },
+      "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    }
+  },
+  "resolve": {
+    "resolve-base-call-static-macro": {
+      "php": {
+        "id": "resolve-base-call-static-macro",
+        "type": "string",
+        "text": "hi!"
+      },
+      "go": {
+        "kind": "missing",
+        "message": "__baseCallStatic"
+      },
+      "reason": "PHP's `__baseCallStatic` runs a macro without falling back to `Str`. The port has one resolution, `Filters.Apply`, which does not know the name and reports a missing filter."
+    },
+    "resolve-base-call-static-missing": {
+      "php": {
+        "id": "resolve-base-call-static-missing",
+        "error": {
+          "class": "BadMethodCallException",
+          "message": "Method Pine\\BladeFilters\\BladeFilters::nope does not exist."
+        }
+      },
+      "go": {
+        "kind": "missing",
+        "message": "__baseCallStatic"
+      },
+      "reason": "PHP's `__baseCallStatic` throws `BadMethodCallException`. The port reports a missing filter: a render error that names it."
+    }
+  },
+  "str": {
+    "private-toStringOr": {
+      "php": {
+        "id": "private-toStringOr",
+        "error": {
+          "class": "BadMethodCallException",
+          "message": "Method Illuminate\\Support\\Str::toStringOr does not exist."
+        }
+      },
+      "go": {
+        "kind": "missing",
+        "message": "toStringOr"
+      },
+      "reason": "PHP throws `BadMethodCallException`, because `Str::toStringOr` is private. The port reports a missing filter: a render error that names it."
+    },
+    "from-base64-binary": {
+      "php": {
+        "id": "from-base64-binary",
+        "type": "string",
+        "bytes": "/w=="
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"fromBase64\": invalid Blade filter argument: base64 decoded to invalid UTF-8"
+      },
+      "reason": "PHP's `fromBase64` returns the decoded bytes, here one byte that is not UTF-8. The engine decodes to text and fails on it."
+    }
+  },
+  "echo": {
+    "value-undefined-variable": {
+      "php": {
+        "id": "value-undefined-variable",
+        "error": {
+          "class": "ErrorException",
+          "message": "Undefined variable $missing",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": ""
+      },
+      "reason": "goblade resolves a missing view binding to nil by default. PHP raises an undefined-variable warning."
+    },
+    "syntax-newlines": {
+      "php": {
+        "id": "syntax-newlines",
+        "error": {
+          "class": "Error",
+          "message": "Undefined constant \"slug\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "a-b"
+      },
+      "reason": "PHP's outer regex has no `s` flag, so an echo that spans lines is never filtered; Blade then reads `slug` as a constant name. The port filters it."
+    },
+    "arg-substr-parenthesized-expression": {
+      "php": {
+        "id": "arg-substr-parenthesized-expression",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected token \":\", expecting \")\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "cd"
+      },
+      "reason": "PHP's chain regex stops at the first unquoted `)`, so the echo is not filtered; Blade then fails on the arguments. The port filters it."
+    },
+    "arg-empty-after-colon": {
+      "php": {
+        "id": "arg-empty-after-colon",
+        "text": "a"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected filter arguments after the colon (byte 11 of the echo)"
+      },
+      "reason": "PHP adds a comma after the filter's name, and PHP accepts it as a trailing comma. The port rejects a colon that no argument follows."
+    },
+    "str-after-last-snake-case": {
+      "php": {
+        "id": "str-after-last-snake-case",
+        "error": {
+          "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+          "message": "after_last",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "good"
+      },
+      "reason": "PHP passes `after_last` to `Str`, which has no method of that name. The port also accepts a `Str` method's name in snake_case."
+    },
+    "str-reverse-is-builtin": {
+      "php": {
+        "id": "str-reverse-is-builtin",
+        "text": "cb��"
+      },
+      "go": {
+        "kind": "text",
+        "text": "cbá"
+      },
+      "reason": "PHP's `reverse` is `strrev`, which reverses bytes, and the echo shows a replacement character for each broken sequence. The port reverses code points."
+    },
+    "quotes-escaped-quote-in-string": {
+      "php": {
+        "id": "quotes-escaped-quote-in-string",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected token \"\\\", expecting \")\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "a|b&#039;c"
+      },
+      "reason": "PHP counts quotes without regard for the escape, so it reads a filter pipe inside the string; Blade then fails on the broken string. The port filters the whole string."
+    },
+    "quotes-escaped-double-quote": {
+      "php": {
+        "id": "quotes-escaped-double-quote",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected token \"\\\", expecting \")\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "a|b&quot;c"
+      },
+      "reason": "PHP counts quotes without regard for the escape, so it reads a filter pipe inside the string; Blade then fails on the broken string. The port filters the whole string."
+    },
+    "quotes-pipe-after-closing-quote": {
+      "php": {
+        "id": "quotes-pipe-after-closing-quote",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected single-quoted string \"x\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 11 of the echo)"
+      },
+      "reason": "PHP counts quotes without regard for the escape, so it reads two filters and Blade fails on the result. The port requires a filter name after the pipe."
+    },
+    "quotes-unterminated-string": {
+      "php": {
+        "id": "quotes-unterminated-string",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected string content \"a)); ?> ?><?php /**PATH <view>",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unclosed echo"
+      },
+      "reason": "PHP's outer regex ends the echo at the first `}}`, inside the string, and Blade fails on what it built. The engine reports the echo as unclosed."
+    },
+    "or-or-variables": {
+      "php": {
+        "id": "or-or-variables",
+        "error": {
+          "class": "Error",
+          "message": "Method name must be a string",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "true"
+      },
+      "reason": "PHP drops the empty filter before `||` and calls a filter whose name is the value of `$b`, a boolean here, which PHP refuses. The port reads the logical or."
+    },
+    "or-or-literals": {
+      "php": {
+        "id": "or-or-literals",
+        "error": {
+          "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+          "message": "false",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "true"
+      },
+      "reason": "PHP drops the empty filter before `||` and calls a filter named `false`, which does not exist. The port reads the logical or."
+    },
+    "or-or-then-filter": {
+      "php": {
+        "id": "or-or-then-filter",
+        "error": {
+          "class": "Error",
+          "message": "Method name must be a string",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "1"
+      },
+      "reason": "PHP drops the empty filter before `||` and calls a filter whose name is the value of `$b`, a boolean here, which PHP refuses. The port reads the logical or, then filters."
+    },
+    "or-or-before-filter-name": {
+      "php": {
+        "id": "or-or-before-filter-name",
+        "text": "A"
+      },
+      "go": {
+        "kind": "render",
+        "message": "condition must be bool"
+      },
+      "reason": "PHP drops the empty filter before `||` and calls `upper`. The port reads `||` as the logical or, which needs a boolean after it, and fails at render time."
+    },
+    "double-pipe-spaces": {
+      "php": {
+        "id": "double-pipe-spaces",
+        "text": "JOHN"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 8 of the echo)"
+      },
+      "reason": "PHP's `array_filter` drops the empty piece between the two pipes, so `upper` is the only filter. The port requires a filter name after every pipe."
+    },
+    "double-pipe-then-filter": {
+      "php": {
+        "id": "double-pipe-then-filter",
+        "text": "a"
+      },
+      "go": {
+        "kind": "render",
+        "message": "condition must be bool"
+      },
+      "reason": "PHP drops the empty filter before `||` and calls `trim`. The port reads `||` as the logical or, which needs a boolean after it, and fails at render time."
+    },
+    "bitwise-parenthesized-then-filter": {
+      "php": {
+        "id": "bitwise-parenthesized-then-filter",
+        "text": "C"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP has a bitwise `|`. The Go-first dialect has none, so the engine rejects the expression; the port leaves a pipe inside brackets to the engine."
+    },
+    "bitwise-parenthesized-no-filter": {
+      "php": {
+        "id": "bitwise-parenthesized-no-filter",
+        "text": "c"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP has a bitwise `|`. The Go-first dialect has none, so the engine rejects the expression; the port leaves a pipe inside brackets to the engine."
+    },
+    "bitwise-integers": {
+      "php": {
+        "id": "bitwise-integers",
+        "text": "7"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP has a bitwise `|`. The Go-first dialect has none, so the engine rejects the expression; the port leaves a pipe inside brackets to the engine."
+    },
+    "bitwise-unparenthesized-literal": {
+      "php": {
+        "id": "bitwise-unparenthesized-literal",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected integer \"2\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 5 of the echo)"
+      },
+      "reason": "PHP takes `2` for a filter name; Blade then fails to parse the call. The port requires a name after the pipe and rejects the echo at compile time."
+    },
+    "bitwise-variable-filter-name": {
+      "php": {
+        "id": "bitwise-variable-filter-name",
+        "text": "a"
+      },
+      "go": {
+        "kind": "missing",
+        "message": "y"
+      },
+      "reason": "PHP builds a call whose filter is named by `$y`, so `trim` runs. The port takes `y` for the filter name itself and fails at render time, because no filter has it."
+    },
+    "bitwise-pipe-inside-call": {
+      "php": {
+        "id": "bitwise-pipe-inside-call",
+        "text": "C"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP has a bitwise `|`. The Go-first dialect has none, so the engine rejects the expression; the port leaves a pipe inside brackets to the engine."
+    },
+    "trailing-pipe": {
+      "php": {
+        "id": "trailing-pipe",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected token \")\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 7 of the echo)"
+      },
+      "reason": "PHP finds no filter in the chain and leaves the echo as it is; Blade then compiles `'a' | ` into PHP, which fails to parse. The port rejects a pipe that no filter follows."
+    },
+    "leading-pipe": {
+      "php": {
+        "id": "leading-pipe",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected single-quoted string \"a\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP drops the empty piece before the first pipe and takes `'a'` for the filter name; Blade then fails to parse the call. The port leaves a leading pipe to the engine, which rejects it."
+    },
+    "filter-name-is-number": {
+      "php": {
+        "id": "filter-name-is-number",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected integer \"1\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 7 of the echo)"
+      },
+      "reason": "PHP takes `1` for a filter name; Blade then fails to parse the call. The port requires a name after the pipe."
+    },
+    "filter-name-is-string": {
+      "php": {
+        "id": "filter-name-is-string",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected single-quoted string \"upper\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 7 of the echo)"
+      },
+      "reason": "PHP takes `'upper'` for a filter name; Blade then fails to parse the call. The port requires a name after the pipe."
+    },
+    "context-raw-echo": {
+      "php": {
+        "id": "context-raw-echo",
+        "error": {
+          "class": "Error",
+          "message": "Undefined constant \"upper\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP's outer regex matches a raw echo as well and leaves `'a' | upper` in it, so PHP reads `upper` as a constant. The engine does not transform raw echoes and rejects the pipe in one."
+    },
+    "context-legacy-echo": {
+      "php": {
+        "id": "context-legacy-echo",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected token \"{\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP's outer regex matches a legacy `{{{ … }}}` echo as well and rewrites it into text Blade cannot parse. The engine leaves legacy echoes alone and rejects this one."
+    },
+    "context-double-escaped-echo": {
+      "php": {
+        "id": "context-double-escaped-echo",
+        "text": "@{{ 'a' | upper }}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "@@A"
+      },
+      "reason": "goblade v0.8 evaluates the echo after two at signs and retains both signs."
+    },
+    "context-raw-php-tag": {
+      "php": {
+        "id": "context-raw-php-tag",
+        "text": "C"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "PHP is migration-only; use @code for Go-first statements"
+      },
+      "reason": "PHP runs the tag and prints nothing for it. The engine rejects a PHP tag at compile time."
+    },
+    "context-unclosed-echo": {
+      "php": {
+        "id": "context-unclosed-echo",
+        "text": "{{ 'a' | upper"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unclosed echo"
+      },
+      "reason": "PHP prints an echo that is never closed as it is. The engine reports the echo as unclosed."
+    },
+    "context-closing-braces-inside-string": {
+      "php": {
+        "id": "context-closing-braces-inside-string",
+        "error": {
+          "class": "ParseError",
+          "message": "Unclosed '(' does not match '}'",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "}}"
+      },
+      "reason": "PHP's outer regex ends the echo at the `}}` inside the string, and Blade fails on the text that follows. The port reads the string as one token and filters it."
+    },
+    "context-directive-argument": {
+      "php": {
+        "id": "context-directive-argument",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected identifier \"a\", expecting \"]\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "[{{ &#039;a&#039; | upper }}]"
+      },
+      "reason": "PHP rewrites the echo inside the directive's arguments, where Blade compiles it again and fails. The engine leaves directive arguments alone, so the text passes on as it is."
+    },
+    "context-escaped-directive-arguments": {
+      "php": {
+        "id": "context-escaped-directive-arguments"
+      },
+      "go": {
+        "kind": "text",
+        "text": "@include('partial', ['k' => 'A'])"
+      },
+      "reason": "PHP recorded compilation only. goblade renders the escaped directive as text and evaluates the nested regular echo."
+    },
+    "resolve-snake-case-str-method": {
+      "php": {
+        "id": "resolve-snake-case-str-method",
+        "error": {
+          "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+          "message": "after_last",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "good"
+      },
+      "reason": "PHP passes `after_last` to `Str`, which has no method of that name. The port also accepts a `Str` method's name in snake_case."
+    },
+    "arg-colon-truncation": {
+      "php": {
+        "id": "arg-colon-truncation",
+        "text": "abcdef"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected )"
+      },
+      "reason": "PHP keeps `0` as the arguments and drops `:2`. The port passes `0:2` to the engine, which rejects a label at the top level of arguments."
+    },
+    "arg-colon-inside-arguments": {
+      "php": {
+        "id": "arg-colon-inside-arguments",
+        "text": "a"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected )"
+      },
+      "reason": "PHP keeps `0, 1` as the arguments and drops `:2`. The port passes `0, 1:2` to the engine, which rejects a label at the top level of arguments."
+    },
+    "value-contains-the-chain-text": {
+      "php": {
+        "id": "value-contains-the-chain-text",
+        "text": "JOHN"
+      },
+      "go": {
+        "kind": "text",
+        "text": "| UPPER JOHN"
+      },
+      "reason": "PHP removes the chain's text from the value wherever it occurs, including inside the string. The port keeps the value as it is written."
+    },
+    "arg-labeled": {
+      "php": {
+        "id": "arg-labeled",
+        "error": {
+          "class": "Error",
+          "message": "Undefined constant \"start\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "filter arguments are positional (byte 19 of the echo)"
+      },
+      "reason": "PHP evaluates `start` as a constant, which does not exist. The port rejects a labeled argument at compile time."
+    },
+    "closure-then-filter": {
+      "php": {
+        "id": "closure-then-filter",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected token \"(\", expecting \")\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"upper\": invalid Blade filter argument: expected string-compatible value, got *eval.closure"
+      },
+      "reason": "PHP makes `x`, `x + 1` and `upper` into filters; Blade then fails to parse the result. The port reads a closure and passes it to `upper`, which refuses it."
+    },
+    "closure-arguments": {
+      "php": {
+        "id": "closure-arguments",
+        "error": {
+          "class": "ParseError",
+          "message": "syntax error, unexpected token \"|\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "2"
+      },
+      "reason": "PHP finds the pipe inside the closure's parameters and builds a call Blade cannot parse. The port reads the closure and filters its result."
+    },
+    "or-or-logical": {
+      "php": {
+        "id": "or-or-logical",
+        "error": {
+          "class": "Error",
+          "message": "Method name must be a string",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "1"
+      },
+      "reason": "PHP drops the empty filter before `||` and calls a filter whose name is the value of `$b`, a boolean here, which PHP refuses. The port reads the logical or."
+    },
+    "context-component-attribute": {
+      "php": {
+        "id": "context-component-attribute",
+        "error": {
+          "class": "Error",
+          "message": "Undefined constant \"slug\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": "<div title=\"a-b\">a-b</div>"
+      },
+      "reason": "PHP runs its extension after it has compiled component tags, so the filter in an attribute never runs and PHP reads `slug` as a constant. The engine transforms attribute echoes, so the filter runs."
+    },
+    "context-component-bound-attribute": {
+      "php": {
+        "id": "context-component-bound-attribute",
+        "error": {
+          "class": "Error",
+          "message": "Undefined constant \"slug\"",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "unexpected character in Go-first expression"
+      },
+      "reason": "PHP never applies its extension to a component tag, so the pipe stays in the bound attribute and PHP reads `slug` as a constant. A bound attribute is not an echo, so the engine rejects the pipe."
+    },
+    "filter-name-is-zero": {
+      "php": {
+        "id": "filter-name-is-zero",
+        "error": {
+          "class": "TypeError",
+          "message": "Unsupported operand types: string | int",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 7 of the echo)"
+      },
+      "reason": "PHP's `array_filter` drops a filter named `0`, which leaves `'a' | 0` for PHP to read as a bitwise or. The port requires a name after the pipe."
+    },
+    "macro-flush-from-template": {
+      "php": {
+        "id": "macro-flush-from-template",
+        "text": "1||"
+      },
+      "go": {
+        "kind": "missing",
+        "message": "flushMacros"
+      },
+      "reason": "PHP lets a template empty the registry while the page renders. The port has no such filter: the name is a missing filter, because a template cannot change the registry."
+    },
+    "macro-macro-from-template": {
+      "php": {
+        "id": "macro-macro-from-template",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::macro(), 1 passed and exactly 2 expected",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "missing",
+        "message": "macro"
+      },
+      "reason": "Registry mutation is a Go application operation. A template cannot register a macro."
+    },
+    "macro-mixin-from-template": {
+      "php": {
+        "id": "macro-mixin-from-template",
+        "error": {
+          "class": "ReflectionException",
+          "message": "Class \"x\" does not exist",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "missing",
+        "message": "mixin"
+      },
+      "reason": "PHP calls `BladeFilters::mixin` with the echo's value and fails on the class name. The port has no such filter: the name is a missing filter, because a template cannot change the registry."
+    },
+    "date-relative-to-absolute": {
+      "php": {
+        "id": "date-relative-to-absolute",
+        "text": "2000-01-01"
+      },
+      "go": {
+        "kind": "text",
+        "text": "1970-01-01"
+      },
+      "reason": "PHP's `strtotime` resolves `+1 day` against the date. The port's date reader has no relative parts, so it gives the epoch."
+    },
+    "date-invalid-calendar": {
+      "php": {
+        "id": "date-invalid-calendar",
+        "text": "1999-03-03"
+      },
+      "go": {
+        "kind": "text",
+        "text": "1970-01-01"
+      },
+      "reason": "PHP's `strtotime` rolls 31 February over to 3 March. The port's date reader takes only dates that are in the calendar, so it gives the epoch."
+    },
+    "macro-has-macro-non-string-value": {
+      "php": {
+        "id": "macro-has-macro-non-string-value",
+        "error": {
+          "class": "TypeError",
+          "message": "Cannot access offset of type array in isset or empty",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "text",
+        "text": ""
+      },
+      "reason": "PHP's `hasMacro` fails on a list. The port answers false for any value that is not a string."
+    },
+    "str-from-base64-binary": {
+      "php": {
+        "id": "str-from-base64-binary",
+        "text": "�"
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"fromBase64\": invalid Blade filter argument: base64 decoded to invalid UTF-8"
+      },
+      "reason": "PHP's `fromBase64` returns the decoded bytes, and the echo shows a replacement character for the one that is not UTF-8. The engine decodes to text and fails on it."
+    },
+    "macro-has-macro-str-macro": {
+      "php": {
+        "id": "macro-has-macro-str-macro",
+        "text": ""
+      },
+      "go": {
+        "kind": "text",
+        "text": "1"
+      },
+      "reason": "PHP's `hasMacro` answers for the macros of `BladeFilters` only, so it does not see a `Str` macro. In the port a `Str` macro is a custom filter, which `hasMacro` sees."
+    }
+  },
+  "compile": {
+    "transform-string-and-filter": {
+      "php": {
+        "id": "transform-string-and-filter",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::slug('string test')}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('string test'), \"slug\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-chain": {
+      "php": {
+        "id": "transform-chain",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::substr(\\Pine\\BladeFilters\\BladeFilters::ucfirst('john'),0,1)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(gobladeFiltersPipe(('john'), \"ucfirst\"), \"substr\", 0,1)}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-pipe-inside-string": {
+      "php": {
+        "id": "transform-pipe-inside-string",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper('a|b')}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a|b'), \"upper\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-pipe-inside-strings-before-filter": {
+      "php": {
+        "id": "transform-pipe-inside-strings-before-filter",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::trim('a|b' . '|' . $name)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a|b' . '|' . $name), \"trim\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-escaped-quote-in-string": {
+      "php": {
+        "id": "transform-escaped-quote-in-string",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::trim(\\Pine\\BladeFilters\\BladeFilters::b\\'c'('a))}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a|b\\'c'), \"trim\")}}"
+      },
+      "reason": "PHP counts quotes without regard for the escape, so it reads a filter pipe inside the string and makes two calls. The port reads the escape and makes one."
+    },
+    "transform-escaped-double-quote": {
+      "php": {
+        "id": "transform-escaped-double-quote",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::trim(\\Pine\\BladeFilters\\BladeFilters::b\\\"c\"(\"a))}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho((\"a|b\\\"c\"), \"trim\")}}"
+      },
+      "reason": "PHP counts quotes without regard for the escape, so it reads a filter pipe inside the string and makes two calls. The port reads the escape and makes one."
+    },
+    "transform-or-or": {
+      "php": {
+        "id": "transform-or-or",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::$b($a)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{ $a || $b }}"
+      },
+      "reason": "PHP reads the first bar of `||` as an empty filter, drops it, and makes the second bar the pipe of a filter named `b`. The port reads the logical or and finds no filter."
+    },
+    "transform-or-or-then-filter": {
+      "php": {
+        "id": "transform-or-or-then-filter",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper(\\Pine\\BladeFilters\\BladeFilters::$b($a))}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(($a || $b), \"upper\")}}"
+      },
+      "reason": "PHP reads the first bar of `||` as an empty filter and makes two calls; the port reads the logical or and makes one."
+    },
+    "transform-or-or-before-filter-name": {
+      "php": {
+        "id": "transform-or-or-before-filter-name",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper($a)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{ $a || upper }}"
+      },
+      "reason": "PHP drops the empty filter before `||` and calls `upper`; the port reads `||` as the logical or, which needs a boolean after it, and finds no filter."
+    },
+    "transform-double-pipe-spaces": {
+      "php": {
+        "id": "transform-double-pipe-spaces",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper($name)}}"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 9 of the echo)"
+      },
+      "reason": "PHP's `array_filter` drops the empty piece between the two pipes, so `upper` is the only filter. The port requires a filter name after every pipe."
+    },
+    "transform-double-pipe-with-spaces": {
+      "php": {
+        "id": "transform-double-pipe-with-spaces",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper($name)}}"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 10 of the echo)"
+      },
+      "reason": "PHP's `array_filter` drops the empty piece between the two pipes, so `upper` is the only filter. The port requires a filter name after every pipe."
+    },
+    "transform-trailing-pipe": {
+      "php": {
+        "id": "transform-trailing-pipe",
+        "text": "{{ 'a' | }}"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 7 of the echo)"
+      },
+      "reason": "PHP finds no filter in the chain, because it drops the empty piece after the pipe, and leaves the echo as it is. The port rejects a pipe that no filter follows."
+    },
+    "transform-leading-pipe": {
+      "php": {
+        "id": "transform-leading-pipe",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::'a'()}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{ | 'a' }}"
+      },
+      "reason": "A leading bar is not a filter separator. goblade diagnoses the expression when it parses the echo."
+    },
+    "transform-bitwise-parenthesized-then-filter": {
+      "php": {
+        "id": "transform-bitwise-parenthesized-then-filter",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper(('a' | 'b'))}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho((('a' | 'b')), \"upper\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-bitwise-in-call": {
+      "php": {
+        "id": "transform-bitwise-in-call",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper(trim('a' | 'b'))}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho((trim('a' | 'b')), \"upper\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-bitwise-unparenthesized": {
+      "php": {
+        "id": "transform-bitwise-unparenthesized",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::2(1)}}"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 5 of the echo)"
+      },
+      "reason": "PHP takes `2` for a filter name and builds a call that PHP cannot parse. The port requires a name after the pipe."
+    },
+    "transform-bitwise-variable-name": {
+      "php": {
+        "id": "transform-bitwise-variable-name",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::$y($x)}}"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 6 of the echo)"
+      },
+      "reason": "PHP takes `$y` for a filter name and builds a call whose filter is named by the variable. The port requires a name after the pipe."
+    },
+    "transform-filter-name-is-string": {
+      "php": {
+        "id": "transform-filter-name-is-string",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::'upper'('a')}}"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected a filter name after the pipe (byte 7 of the echo)"
+      },
+      "reason": "PHP takes `'upper'` for a filter name and builds a call that PHP cannot parse. The port requires a name after the pipe."
+    },
+    "transform-argument-with-parentheses": {
+      "php": {
+        "id": "transform-argument-with-parentheses",
+        "text": "{{ $name | substr:0, (1 + 1) }}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(($name), \"substr\", 0, (1 + 1))}}"
+      },
+      "reason": "PHP's chain regex stops at the first unquoted `)`, so it finds no filter pipe. The port reads the brackets and finds the filter."
+    },
+    "transform-argument-with-nested-call": {
+      "php": {
+        "id": "transform-argument-with-nested-call",
+        "text": "{{ $name | substr:0, max(1, 2) }}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(($name), \"substr\", 0, max(1, 2))}}"
+      },
+      "reason": "PHP's chain regex stops at the first unquoted `)`, so it finds no filter pipe. The port reads the brackets and finds the filter."
+    },
+    "transform-argument-colon-in-string": {
+      "php": {
+        "id": "transform-argument-colon-in-string",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::finish('a:b',':c')}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a:b'), \"finish\", ':c')}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-arguments-commas-in-string": {
+      "php": {
+        "id": "transform-arguments-commas-in-string",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::padLeft('ab',8,'-,|:')}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('ab'), \"padLeft\", 8,'-,|:')}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-colon-without-arguments": {
+      "php": {
+        "id": "transform-colon-without-arguments",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::trim('a',)}}"
+      },
+      "go": {
+        "kind": "syntax",
+        "message": "expected filter arguments after the colon (byte 11 of the echo)"
+      },
+      "reason": "PHP adds a comma after the filter's name, and PHP accepts it as a trailing comma. The port rejects a colon that no argument follows."
+    },
+    "transform-colon-with-spaces": {
+      "php": {
+        "id": "transform-colon-with-spaces",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::substr ('a b', 0 , 2)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a b'), \"substr\", 0 , 2)}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-ternary-value": {
+      "php": {
+        "id": "transform-ternary-value",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper($flag ? 'yes' : 'no')}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(($flag ? 'yes' : 'no'), \"upper\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-null-coalesce-value": {
+      "php": {
+        "id": "transform-null-coalesce-value",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper($name ?? 'x')}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(($name ?? 'x'), \"upper\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-multiline": {
+      "php": {
+        "id": "transform-multiline",
+        "text": "{{\n  'a b'\n  | slug\n}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a b'), \"slug\")}}"
+      },
+      "reason": "PHP's outer regex has no `s` flag, so an echo that spans lines is never filtered. The port filters it."
+    },
+    "transform-adjacent-echos": {
+      "php": {
+        "id": "transform-adjacent-echos",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::trim('a')}}{{\\Pine\\BladeFilters\\BladeFilters::trim('b')}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a'), \"trim\")}}{{gobladeFiltersEcho(('b'), \"trim\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-text-around": {
+      "php": {
+        "id": "transform-text-around",
+        "text": "a | b {{\\Pine\\BladeFilters\\BladeFilters::trim('c')}} d | e"
+      },
+      "go": {
+        "kind": "text",
+        "text": "a | b {{gobladeFiltersEcho(('c'), \"trim\")}} d | e"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-legacy-echo": {
+      "php": {
+        "id": "transform-legacy-echo",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper({ $a)}}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{{ $a | upper }}}"
+      },
+      "reason": "PHP's outer regex matches a legacy `{{{ … }}}` echo as well and rewrites it into text Blade cannot parse. The engine leaves legacy echoes alone."
+    },
+    "transform-double-escaped-echo-untouched": {
+      "php": {
+        "id": "transform-double-escaped-echo-untouched",
+        "text": "@@{{ $a | upper }}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "@@{{gobladeFiltersEcho(($a), \"upper\")}}"
+      },
+      "reason": "goblade v0.8 recognizes the regular echo after two at signs."
+    },
+    "transform-comment": {
+      "php": {
+        "id": "transform-comment",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper(-- {{ $a)}} --}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{-- {{ $a | upper }} --}}"
+      },
+      "reason": "PHP rewrites the echo inside the comment it stores as a PHP comment, where it never runs. The port never sees an echo inside a comment. Both render nothing."
+    },
+    "transform-verbatim": {
+      "php": {
+        "id": "transform-verbatim",
+        "text": "@verbatim {{\\Pine\\BladeFilters\\BladeFilters::upper($a)}} @endverbatim"
+      },
+      "go": {
+        "kind": "text",
+        "text": "@verbatim {{ $a | upper }} @endverbatim"
+      },
+      "reason": "PHP rewrites the echo inside the `@verbatim` block it has stored, where it never runs. The port never sees it. Both render the text as it is."
+    },
+    "transform-closing-braces-inside-string": {
+      "php": {
+        "id": "transform-closing-braces-inside-string",
+        "text": "{{ '}}' | upper }}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('}}'), \"upper\")}}"
+      },
+      "reason": "PHP's outer regex ends the echo at the `}}` inside the string, so the echo has no filter. The port reads the string as one token and finds the filter."
+    },
+    "transform-component-attribute": {
+      "php": {
+        "id": "transform-component-attribute",
+        "text": "<x-alert title=\"{{\\Pine\\BladeFilters\\BladeFilters::upper($a)}}\" />"
+      },
+      "go": {
+        "kind": "text",
+        "text": "<x-alert title=\"{{gobladeFiltersEcho(($a), \"upper\")}}\" />"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-directive-argument": {
+      "php": {
+        "id": "transform-directive-argument",
+        "text": "@include('partial', ['k' => '{{\\Pine\\BladeFilters\\BladeFilters::upper($a)}}'])"
+      },
+      "go": {
+        "kind": "text",
+        "text": "@include('partial', ['k' => '{{ $a | upper }}'])"
+      },
+      "reason": "PHP rewrites the echo inside the directive's arguments. The engine leaves directive arguments alone, so it finds no echo there."
+    },
+    "transform-escaped-directive-argument": {
+      "php": {
+        "id": "transform-escaped-directive-argument",
+        "text": "@@include('partial', ['k' => '{{\\Pine\\BladeFilters\\BladeFilters::upper($a)}}'])"
+      },
+      "go": {
+        "kind": "text",
+        "text": "@@include('partial', ['k' => '{{gobladeFiltersEcho(($a), \"upper\")}}'])"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-in-directive-body": {
+      "php": {
+        "id": "transform-in-directive-body",
+        "text": "@if ($x) {{\\Pine\\BladeFilters\\BladeFilters::upper('a')}} @endif"
+      },
+      "go": {
+        "kind": "text",
+        "text": "@if ($x) {{gobladeFiltersEcho(('a'), \"upper\")}} @endif"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-script-block": {
+      "php": {
+        "id": "transform-script-block",
+        "text": "<script>var x = {{\\Pine\\BladeFilters\\BladeFilters::upper($a)}};</script>"
+      },
+      "go": {
+        "kind": "text",
+        "text": "<script>var x = {{gobladeFiltersEcho(($a), \"upper\")}};</script>"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-newline-after": {
+      "php": {
+        "id": "transform-newline-after",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::trim('a')}}\nb"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a'), \"trim\")}}\nb"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-crlf": {
+      "php": {
+        "id": "transform-crlf",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::trim('a')}}\r\nb"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('a'), \"trim\")}}\r\nb"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-colon-truncation": {
+      "php": {
+        "id": "transform-colon-truncation",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::substr($name,0)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(($name), \"substr\", 0:2)}}"
+      },
+      "reason": "PHP keeps the text up to the second colon as the arguments and drops what follows. The port passes everything after the first colon to the engine."
+    },
+    "transform-colon-inside-arguments": {
+      "php": {
+        "id": "transform-colon-inside-arguments",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::substr('abc',0, 1)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho(('abc'), \"substr\", 0, 1:2)}}"
+      },
+      "reason": "PHP keeps the text up to the second colon as the arguments and drops what follows. The port passes everything after the first colon to the engine."
+    },
+    "transform-chain-text-inside-value": {
+      "php": {
+        "id": "transform-chain-text-inside-value",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper(\"\" . $x)}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho((\"| upper \" . $x), \"upper\")}}"
+      },
+      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+    },
+    "transform-spaced-empty-closure": {
+      "php": {
+        "id": "transform-spaced-empty-closure",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::1()}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{ | | 1 }}"
+      },
+      "reason": "PHP drops the empty filter between the pipes and calls a filter named `1`. The port reads the pipes as a closure's parameters and finds no filter."
+    },
+    "transform-closure-then-filter": {
+      "php": {
+        "id": "transform-closure-then-filter",
+        "text": "{{\\Pine\\BladeFilters\\BladeFilters::upper(\\Pine\\BladeFilters\\BladeFilters::x + 1(\\Pine\\BladeFilters\\BladeFilters::x()))}}"
+      },
+      "go": {
+        "kind": "text",
+        "text": "{{gobladeFiltersEcho((|x| x + 1), \"upper\")}}"
+      },
+      "reason": "PHP drops the empty filter and makes `x`, `x + 1` and `upper` into three filters. The port reads a closure and finds the one filter after it."
+    }
+  }
+}

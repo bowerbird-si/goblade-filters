@@ -1,7 +1,6 @@
 # Security policy
 
-Report vulnerabilities privately: on this repository's **Security** tab, choose **Report a
-vulnerability**. Don't open a public issue.
+Use **Report a vulnerability** on the repository’s **Security** tab for private reports.
 
 We acknowledge reports within 3 working days and share a plan within 10 working days. The full policy is
 the organisation's [SECURITY.md](https://github.com/bowerbird-si/package-kit/blob/8b416dfc6a2a946a566c0adb7120f54e441435e9/SECURITY.md).
@@ -10,4 +9,4 @@ the organisation's [SECURITY.md](https://github.com/bowerbird-si/package-kit/blo
 
 | Version | Supported until |
 | --- | --- |
-| unreleased | — |
+| 0.1.x | Until the next minor release |

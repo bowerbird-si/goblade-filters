@@ -11,6 +11,7 @@ matching one before you start:
 | Port an ability, build order, tandem ports | `port-package` |
 | Conformance cases, fixtures, `parity.toml` | `php-parity` |
 | A new release of conedevelopment/blade-filters | `track-upstream` |
+| `laravel/` | Laravel for Go provider and Blade options |
 | `docs/` | `package-docs` |
 | The README, badges, claims | `readme` |
 | Version bumps, changelog, deprecations | `versioning` |
@@ -40,9 +41,12 @@ matching one before you start:
 
 | Path | What |
 | --- | --- |
-| `*.go` | The package `gobladefilters` |
+| `*.go` | The package `filters` |
+| `laravel/` | Laravel for Go provider and Blade options |
 | `docs/` | User documentation, published on oss.bowerbird.si |
 | `design/` | Specs, decisions, threat model |
 | `testdata/conformance/` | The shared PHP fixtures, copied from their owner |
+| `testdata/cases/` | Shared fixture inputs, copied from their owner |
+| `testdata/differences.json` | Exact Go and PHP outcomes for deliberate differences |
 | `parity.toml` | The coverage matrix |
 | `kit.toml` | The kit pin and settings |

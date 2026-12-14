@@ -1,11 +1,38 @@
 # Getting started
 
-This page shows how to add goblade-filters to a project and where to go from there.
+Install goblade-filters, attach it to a goblade engine and render an escaped echo with two filters.
 
-Add the module:
+## Install
+
+Use Go 1.27 or later. This version targets goblade 0.8.
 
 ```sh
 go get github.com/bowerbird-si/goblade-filters
 ```
 
-Then follow the quick start in the [README](https://github.com/bowerbird-si/goblade-filters#quick-start).
+## Render a template
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/bowerbird-si/goblade"
+	"github.com/bowerbird-si/goblade-filters"
+)
+
+func main() {
+	engine := goblade.New(filters.Extensions()...)
+	html, err := engine.RenderString("Hello, {{ name | trim | ucfirst }}!", map[string]any{"name": "  jane  "})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(html)
+}
+```
+
+This prints `Hello, Jane!`. The same options cover loaded views when you pass a loader to `goblade.New`.
+
+For application-wide registration, use [Laravel for Go](laravel.md). See the [filter reference](filters.md) for pipe syntax and custom registration.

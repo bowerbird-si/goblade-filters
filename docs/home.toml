@@ -1,0 +1,35 @@
+tagline = "Pipe filters for escaped Blade echoes in Go templates."
+lead = "A Go port of conedevelopment/blade-filters for goblade and Laravel for Go. Chain built-ins, custom functions and Laravel-style Str methods. The conformance suite replays 546 PHP fixtures."
+install = "go get github.com/bowerbird-si/goblade-filters"
+
+[[feature]]
+title = "Filter chains"
+text = "Apply positional filters to regular echoes and interpolated component attributes."
+
+[[feature]]
+title = "PHP-style formatting"
+text = "Format dates and currency, trim text and slice strings by Unicode code point."
+
+[[feature]]
+title = "Application registries"
+text = "Register custom Go functions and resolve Laravel-style Str methods through a fixed set of names."
+
+[[feature]]
+title = "Laravel for Go"
+text = "Install the provider for application views and compose it with a source precompiler."
+
+[[example]]
+title = "Format a name and a link"
+lang = "blade"
+code = '''
+<h1>{{ name | trim | ucfirst }}</h1>
+<a href="/products/{{ title | slug }}">Read</a>
+'''
+
+[[example]]
+title = "Format a price and date"
+lang = "blade"
+code = '''
+{{ '17.99' | currency:'EUR',false }}
+{{ '2027-01-02' | date:'F j, Y' }}
+'''

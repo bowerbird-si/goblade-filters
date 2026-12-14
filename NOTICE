@@ -1,8 +1,10 @@
 goblade-filters
 Copyright (c) 2026 Bowerbird SI. MIT License (see LICENSE).
 
-This software reproduces the behaviour of, and includes code translated from, the following project.
-That code remains under the project's licence, whose notice follows.
+This software reproduces the behaviour of conedevelopment/blade-filters.
+The PHP conformance inputs and fixtures are shared with Bowerbird SI’s MIT-licensed
+oxblade-filters port at https://github.com/bowerbird-si/oxblade-filters.
+The upstream project’s licence notice follows.
 
 --------------------------------------------------------------------------------
 conedevelopment/blade-filters v1.2.0
