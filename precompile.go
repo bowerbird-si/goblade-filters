@@ -100,23 +100,51 @@ func (s *sourceCompiler) echoAt(i int, rewrite, commentOnly bool, quote byte) (i
 	}
 	old := t[start:end]
 	if rewrite || (commentOnly && strings.Contains(old, "{{--")) {
-		lowered, err := rewriteQuoted(old, quote)
-		if err != nil {
-			s.err = err
-		} else if lowered != old {
-			if diff := countLineBreaks(old) - countLineBreaks(lowered); diff > 0 {
-				lowered += strings.Repeat("\n", diff)
-			}
-			if s.out.Len()+start-s.copied+len(lowered) > maxFilterBytes {
-				s.err = goblade.ErrLimit
-			} else {
-				s.out.WriteString(t[s.copied:start])
-				s.out.WriteString(lowered)
-				s.copied = end
+		src, ok := old, true
+		if commentOnly {
+			src, ok = stripBladeComments(old)
+		}
+		if ok {
+			lowered, err := rewriteQuoted(src, quote)
+			if err != nil {
+				s.err = err
+			} else if lowered != src {
+				if diff := countLineBreaks(old) - countLineBreaks(lowered); diff > 0 {
+					lowered += strings.Repeat("\n", diff)
+				}
+				if s.out.Len()+start-s.copied+len(lowered) > maxFilterBytes {
+					s.err = goblade.ErrLimit
+				} else {
+					s.out.WriteString(t[s.copied:start])
+					s.out.WriteString(lowered)
+					s.copied = end
+				}
 			}
 		}
 	}
 	return end + len(close), true
+}
+
+func stripBladeComments(s string) (string, bool) {
+	if !strings.Contains(s, "{{--") {
+		return s, true
+	}
+	var out strings.Builder
+	out.Grow(len(s))
+	for i := 0; i < len(s); {
+		n := strings.Index(s[i:], "{{--")
+		if n < 0 {
+			out.WriteString(s[i:])
+			break
+		}
+		out.WriteString(s[i : i+n])
+		end := after(s, i+n+4, "--}}")
+		if end < 0 {
+			return "", false
+		}
+		i = end
+	}
+	return out.String(), true
 }
 
 func componentNameEnd(t string, start int, namespaces map[string]string) int {

@@ -329,6 +329,19 @@ func TestGateRegressions(t *testing.T) {
 				t.Fatalf("%s (Precompile): line breaks = %d, want %d", tc.name, got, countLineBreaks(tc.tpl))
 			}
 		}
+		for _, tc := range []struct {
+			tpl  string
+			data map[string]any
+			want string
+		}{
+			{"{{ x | up{{-- note --}}per }}", map[string]any{"x": "hi"}, "HI"},
+			{"{{ a |{{-- note --}}| b }}", map[string]any{"a": false, "b": true}, "true"},
+		} {
+			got, err := e.RenderString(tc.tpl, tc.data)
+			if err != nil || got != tc.want {
+				t.Fatalf("%s: got %q, %v; want %q", tc.tpl, got, err, tc.want)
+			}
+		}
 	})
 
 	t.Run("str-defaults-and-coercion", func(t *testing.T) {
