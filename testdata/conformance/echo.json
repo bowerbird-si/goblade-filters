@@ -1,0 +1,1180 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "brick/math": "0.14.8",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "conedevelopment/blade-filters": "v1.2.0",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "dragonmantank/cron-expression": "v3.6.1",
+            "egulias/email-validator": "4.0.5",
+            "fruitcake/php-cors": "v1.4.0",
+            "graham-campbell/result-type": "v1.2.0",
+            "guzzlehttp/guzzle": "7.17.2",
+            "guzzlehttp/promises": "2.6.2",
+            "guzzlehttp/psr7": "2.13.7",
+            "guzzlehttp/uri-template": "v1.0.11",
+            "laravel/framework": "v12.75.0",
+            "laravel/prompts": "v0.3.28",
+            "laravel/serializable-closure": "v2.2.0",
+            "league/commonmark": "2.10.11",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.36.0",
+            "league/flysystem-local": "3.35.3",
+            "league/mime-type-detection": "1.17.0",
+            "league/uri": "7.10.1",
+            "league/uri-interfaces": "7.10.1",
+            "monolog/monolog": "3.13.0",
+            "nesbot/carbon": "3.15.2",
+            "nette/schema": "v1.4.0",
+            "nette/utils": "v4.1.6",
+            "nunomaduro/termwind": "v2.4.1",
+            "phpoption/phpoption": "1.10.0",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/event-dispatcher": "1.0.0",
+            "psr/http-client": "1.0.3",
+            "psr/http-factory": "1.1.0",
+            "psr/http-message": "2.0",
+            "psr/log": "3.0.2",
+            "psr/simple-cache": "3.0.0",
+            "ralouphie/getallheaders": "3.0.3",
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.10.0",
+            "symfony/clock": "v8.0.8",
+            "symfony/console": "v7.4.24",
+            "symfony/css-selector": "v8.0.9",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/error-handler": "v7.4.22",
+            "symfony/event-dispatcher": "v8.0.15",
+            "symfony/event-dispatcher-contracts": "v3.8.1",
+            "symfony/finder": "v7.4.25",
+            "symfony/http-foundation": "v7.4.25",
+            "symfony/http-kernel": "v7.4.25",
+            "symfony/mailer": "v7.4.24",
+            "symfony/mime": "v7.4.24",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-intl-grapheme": "v1.44.1",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.44.1",
+            "symfony/polyfill-php80": "v1.43.0",
+            "symfony/polyfill-php83": "v1.44.1",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/polyfill-uuid": "v1.43.0",
+            "symfony/process": "v7.4.24",
+            "symfony/routing": "v7.4.24",
+            "symfony/service-contracts": "v3.8.1",
+            "symfony/string": "v8.0.15",
+            "symfony/translation": "v8.0.14",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/uid": "v7.4.21",
+            "symfony/var-dumper": "v7.4.24",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.8.1",
+            "voku/portable-ascii": "2.1.1"
+        },
+        "timezone": "UTC",
+        "mbstring_encoding": "UTF-8",
+        "clock": "2026-12-04 10:00:00 UTC"
+    },
+    "group": "echo",
+    "cases": [
+        {
+            "id": "value-string-literal",
+            "text": "string-test"
+        },
+        {
+            "id": "value-double-quoted",
+            "text": "string-test"
+        },
+        {
+            "id": "value-variable",
+            "text": "John"
+        },
+        {
+            "id": "value-array-access",
+            "text": "Jane"
+        },
+        {
+            "id": "value-property",
+            "text": "Jane"
+        },
+        {
+            "id": "value-function-call",
+            "text": "function-test"
+        },
+        {
+            "id": "value-concatenation",
+            "text": "tom-jerry"
+        },
+        {
+            "id": "value-parenthesized",
+            "text": "a-b"
+        },
+        {
+            "id": "value-integer",
+            "text": "123"
+        },
+        {
+            "id": "value-float-literal",
+            "text": "17.99"
+        },
+        {
+            "id": "value-float-data",
+            "text": "17.99"
+        },
+        {
+            "id": "value-arithmetic",
+            "text": "3"
+        },
+        {
+            "id": "value-ternary",
+            "text": "YES"
+        },
+        {
+            "id": "value-null-coalesce",
+            "text": ""
+        },
+        {
+            "id": "value-empty-string-variable",
+            "text": ""
+        },
+        {
+            "id": "value-apostrophe",
+            "text": "its-here"
+        },
+        {
+            "id": "value-undefined-variable",
+            "error": {
+                "class": "ErrorException",
+                "message": "Undefined variable $missing",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "syntax-whitespace",
+            "text": "a-b"
+        },
+        {
+            "id": "syntax-no-spaces",
+            "text": "a-b"
+        },
+        {
+            "id": "syntax-newlines",
+            "error": {
+                "class": "Error",
+                "message": "Undefined constant \"slug\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "syntax-tab",
+            "text": "a-b"
+        },
+        {
+            "id": "syntax-adjacent-echos",
+            "text": "AB"
+        },
+        {
+            "id": "syntax-text-around",
+            "text": "a | b C d | e"
+        },
+        {
+            "id": "syntax-no-filter",
+            "text": "a|b"
+        },
+        {
+            "id": "syntax-in-attribute",
+            "text": "<a href=\"this-is-a-link\">Link</a>"
+        },
+        {
+            "id": "syntax-in-heading",
+            "text": "<h1>This Is A Title</h1>"
+        },
+        {
+            "id": "syntax-wrapped-multiline",
+            "text": "<h1>This Is A Title</h1>\n<a href=\"this-is-a-link\">Link</a>"
+        },
+        {
+            "id": "syntax-keeps-following-newline",
+            "text": "A\nb"
+        },
+        {
+            "id": "syntax-in-directive-body",
+            "text": "A"
+        },
+        {
+            "id": "chain-ucfirst-substr",
+            "text": "J"
+        },
+        {
+            "id": "chain-trim-title-limit",
+            "text": "Long And B..."
+        },
+        {
+            "id": "chain-three-with-args",
+            "text": "hello"
+        },
+        {
+            "id": "chain-str-then-str",
+            "text": "HELLO-WORLD"
+        },
+        {
+            "id": "chain-builtin-then-str",
+            "text": "Olleh"
+        },
+        {
+            "id": "chain-str-then-builtin",
+            "text": "hello-world"
+        },
+        {
+            "id": "arg-currency-default",
+            "text": "$ 17.99"
+        },
+        {
+            "id": "arg-currency-left",
+            "text": "CHF 17.99"
+        },
+        {
+            "id": "arg-currency-right",
+            "text": "17.99 €"
+        },
+        {
+            "id": "arg-currency-variable",
+            "text": "HUF 12.75"
+        },
+        {
+            "id": "arg-currency-two-variables",
+            "text": "HUF 12.75"
+        },
+        {
+            "id": "arg-currency-false-variable",
+            "text": "12.75 HUF"
+        },
+        {
+            "id": "arg-currency-float-value",
+            "text": "EUR 17.99"
+        },
+        {
+            "id": "arg-currency-int-value",
+            "text": "EUR 5"
+        },
+        {
+            "id": "arg-currency-truthy-string",
+            "text": "X 1"
+        },
+        {
+            "id": "arg-currency-falsy-string",
+            "text": "1 X"
+        },
+        {
+            "id": "arg-currency-null",
+            "text": "1 X"
+        },
+        {
+            "id": "arg-currency-empty-symbol",
+            "text": "1"
+        },
+        {
+            "id": "arg-currency-markup-symbol",
+            "text": "&lt;b&gt; 1"
+        },
+        {
+            "id": "arg-date-default",
+            "text": "1999-12-31"
+        },
+        {
+            "id": "arg-date-format",
+            "text": "December 31, 1999"
+        },
+        {
+            "id": "arg-date-colons-in-string",
+            "text": "1999-12-31T23:59:59"
+        },
+        {
+            "id": "arg-date-iso-date",
+            "text": "31/12/1999"
+        },
+        {
+            "id": "arg-date-unparseable",
+            "text": "1970-01-01"
+        },
+        {
+            "id": "arg-substr-start-and-length",
+            "text": "My"
+        },
+        {
+            "id": "arg-substr-start-only",
+            "text": "name is"
+        },
+        {
+            "id": "arg-substr-negative-start",
+            "text": "is"
+        },
+        {
+            "id": "arg-substr-negative-length",
+            "text": "bcd"
+        },
+        {
+            "id": "arg-substr-zero-length",
+            "text": ""
+        },
+        {
+            "id": "arg-substr-past-end",
+            "text": ""
+        },
+        {
+            "id": "arg-substr-variables",
+            "text": "cd"
+        },
+        {
+            "id": "arg-substr-expression",
+            "text": "cd"
+        },
+        {
+            "id": "arg-substr-parenthesized-expression",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected token \":\", expecting \")\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "arg-substr-missing-start",
+            "error": {
+                "class": "ArgumentCountError",
+                "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::substr(), 1 passed and at least 2 expected",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "arg-limit-default",
+            "text": "The quick..."
+        },
+        {
+            "id": "arg-limit-custom-end",
+            "text": "The quick…"
+        },
+        {
+            "id": "arg-limit-variable",
+            "text": "Th..."
+        },
+        {
+            "id": "arg-finish-pipe",
+            "text": "risky|string:test|"
+        },
+        {
+            "id": "arg-finish-then-start",
+            "text": ":risky|string:test|"
+        },
+        {
+            "id": "arg-colon-in-string",
+            "text": "a:b:c"
+        },
+        {
+            "id": "arg-commas-and-pipes-in-string",
+            "text": "-,|:-,ab"
+        },
+        {
+            "id": "arg-spaces-inside",
+            "text": "My"
+        },
+        {
+            "id": "arg-space-after-colon",
+            "text": "My"
+        },
+        {
+            "id": "arg-space-before-colon",
+            "text": "My"
+        },
+        {
+            "id": "arg-empty-after-colon",
+            "text": "a"
+        },
+        {
+            "id": "arg-extra-ignored",
+            "text": "abc"
+        },
+        {
+            "id": "arg-variable-holding-pipes",
+            "text": "HUF 17.99"
+        },
+        {
+            "id": "str-after",
+            "text": "doo"
+        },
+        {
+            "id": "str-after-upper-case-name",
+            "text": "doo"
+        },
+        {
+            "id": "str-after-lower-case-name",
+            "text": "yabba dabba doo"
+        },
+        {
+            "id": "str-after-last-camel-case",
+            "text": "doo"
+        },
+        {
+            "id": "str-after-last-snake-case",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "after_last",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "str-before",
+            "text": "yabba "
+        },
+        {
+            "id": "str-before-last",
+            "text": "yab"
+        },
+        {
+            "id": "str-camel",
+            "text": "fooBar"
+        },
+        {
+            "id": "str-finish",
+            "text": "ab/"
+        },
+        {
+            "id": "str-kebab",
+            "text": "foo-bar"
+        },
+        {
+            "id": "str-plural-default",
+            "text": "apples"
+        },
+        {
+            "id": "str-plural-one",
+            "text": "apple"
+        },
+        {
+            "id": "str-plural-two",
+            "text": "children"
+        },
+        {
+            "id": "str-plural-variable",
+            "text": "apples"
+        },
+        {
+            "id": "str-singular",
+            "text": "apple"
+        },
+        {
+            "id": "str-snake",
+            "text": "foo_bar"
+        },
+        {
+            "id": "str-start",
+            "text": "/ab"
+        },
+        {
+            "id": "str-studly",
+            "text": "FooBar"
+        },
+        {
+            "id": "str-title",
+            "text": "A Nice Title"
+        },
+        {
+            "id": "str-upper",
+            "text": "HELLO"
+        },
+        {
+            "id": "str-lower",
+            "text": "hello"
+        },
+        {
+            "id": "str-length",
+            "text": "5"
+        },
+        {
+            "id": "str-length-multibyte",
+            "text": "10"
+        },
+        {
+            "id": "str-ascii",
+            "text": "arpamalata"
+        },
+        {
+            "id": "str-squish",
+            "text": "a b"
+        },
+        {
+            "id": "str-headline",
+            "text": "Hello World"
+        },
+        {
+            "id": "str-words",
+            "text": "one two three…"
+        },
+        {
+            "id": "str-repeat",
+            "text": "ababab"
+        },
+        {
+            "id": "str-pad-left",
+            "text": "ab"
+        },
+        {
+            "id": "str-pad-right",
+            "text": "ab..."
+        },
+        {
+            "id": "str-pad-both",
+            "text": "..ab.."
+        },
+        {
+            "id": "str-contains-true",
+            "text": "1"
+        },
+        {
+            "id": "str-contains-false",
+            "text": ""
+        },
+        {
+            "id": "str-ucwords",
+            "text": "Hello World"
+        },
+        {
+            "id": "str-reverse-is-builtin",
+            "text": "cb��"
+        },
+        {
+            "id": "str-substr-is-builtin",
+            "text": "árp"
+        },
+        {
+            "id": "str-lcfirst-is-builtin",
+            "text": "ábc"
+        },
+        {
+            "id": "quotes-pipe-in-value-string",
+            "text": "A|B"
+        },
+        {
+            "id": "quotes-pipe-in-argument-string",
+            "text": "ab|"
+        },
+        {
+            "id": "quotes-double-quoted-pipe",
+            "text": "ab"
+        },
+        {
+            "id": "quotes-escaped-quote-in-string",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected token \"\\\", expecting \")\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "quotes-escaped-double-quote",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected token \"\\\", expecting \")\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "quotes-pipe-after-closing-quote",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected single-quoted string \"x\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "quotes-unterminated-string",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected string content \"a)); ?> ?><?php /**PATH <view>",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "quotes-pipe-only-inside-strings",
+            "text": "a|b|john"
+        },
+        {
+            "id": "or-or-variables",
+            "error": {
+                "class": "Error",
+                "message": "Method name must be a string",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "or-or-literals",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "false",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "or-or-then-filter",
+            "error": {
+                "class": "Error",
+                "message": "Method name must be a string",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "or-or-before-filter-name",
+            "text": "A"
+        },
+        {
+            "id": "double-pipe-spaces",
+            "text": "JOHN"
+        },
+        {
+            "id": "double-pipe-then-filter",
+            "text": "a"
+        },
+        {
+            "id": "bitwise-parenthesized-then-filter",
+            "text": "C"
+        },
+        {
+            "id": "bitwise-parenthesized-no-filter",
+            "text": "c"
+        },
+        {
+            "id": "bitwise-integers",
+            "text": "7"
+        },
+        {
+            "id": "bitwise-unparenthesized-literal",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected integer \"2\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "bitwise-variable-filter-name",
+            "text": "a"
+        },
+        {
+            "id": "bitwise-pipe-inside-call",
+            "text": "C"
+        },
+        {
+            "id": "trailing-pipe",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected token \")\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "leading-pipe",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected single-quoted string \"a\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "filter-name-is-number",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected integer \"1\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "filter-name-is-string",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected single-quoted string \"upper\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "context-raw-echo",
+            "error": {
+                "class": "Error",
+                "message": "Undefined constant \"upper\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "context-raw-echo-unchanged",
+            "text": "<b>a</b>"
+        },
+        {
+            "id": "context-legacy-echo",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected token \"{\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "context-escaped-echo",
+            "text": "<h1>{{ val.title | title }}</h1>"
+        },
+        {
+            "id": "context-double-escaped-echo",
+            "text": "@{{ 'a' | upper }}"
+        },
+        {
+            "id": "context-comment-before",
+            "text": "B"
+        },
+        {
+            "id": "context-comment-inside-echo",
+            "text": "A"
+        },
+        {
+            "id": "context-verbatim",
+            "text": "{{ 'a' | upper }} "
+        },
+        {
+            "id": "context-php-block",
+            "text": "C"
+        },
+        {
+            "id": "context-raw-php-tag",
+            "text": "C"
+        },
+        {
+            "id": "context-unclosed-echo",
+            "text": "{{ 'a' | upper"
+        },
+        {
+            "id": "context-closing-braces-after",
+            "text": "A }}"
+        },
+        {
+            "id": "context-closing-braces-inside-string",
+            "error": {
+                "class": "ParseError",
+                "message": "Unclosed '(' does not match '}'",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "context-directive-argument",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected identifier \"a\", expecting \"]\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "context-escaped-directive-arguments"
+        },
+        {
+            "id": "context-escaped-directive",
+            "text": "@if(true) A @endif"
+        },
+        {
+            "id": "missing-filter",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "this_filter_does_not_exist",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "missing-after-valid",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "nope",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "missing-with-arguments",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "nope",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "missing-php-function",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "strtolower",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "missing-underscore-name",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "slugify",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "resolve-upper-case-str-method",
+            "text": "a-b"
+        },
+        {
+            "id": "resolve-capitalized-str-method",
+            "text": "a-b"
+        },
+        {
+            "id": "resolve-upper-case-builtin",
+            "text": "Abc"
+        },
+        {
+            "id": "resolve-upper-case-currency",
+            "text": "X 1"
+        },
+        {
+            "id": "resolve-snake-case-str-method",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "after_last",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "macro-basic",
+            "text": "hi!"
+        },
+        {
+            "id": "macro-with-argument",
+            "text": "hi?"
+        },
+        {
+            "id": "macro-default-arguments",
+            "text": "[x]"
+        },
+        {
+            "id": "macro-two-arguments",
+            "text": "&lt;x&gt;"
+        },
+        {
+            "id": "macro-shadows-str-method",
+            "text": "macro:a b"
+        },
+        {
+            "id": "macro-shadows-str-method-chain",
+            "text": "MACRO:A B"
+        },
+        {
+            "id": "macro-cannot-shadow-builtin",
+            "text": "a"
+        },
+        {
+            "id": "macro-upper-case-differs",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "Exclaim",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "macro-then-str-method",
+            "text": "HI!"
+        },
+        {
+            "id": "str-macro",
+            "text": "HI!"
+        },
+        {
+            "id": "str-macro-upper-case",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "SHOUT",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "macro-not-defined",
+            "error": {
+                "class": "Pine\\BladeFilters\\Exceptions\\MissingBladeFilterException",
+                "message": "exclaim",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "escape-markup-in-value",
+            "text": "&lt;B&gt;HI&lt;/B&gt;"
+        },
+        {
+            "id": "escape-ampersand",
+            "text": "a-b"
+        },
+        {
+            "id": "escape-quotes-in-value",
+            "text": "&quot;Q&quot;"
+        },
+        {
+            "id": "escape-untouched-markup",
+            "text": "&lt;i&gt;x&lt;/i&gt;"
+        },
+        {
+            "id": "escape-single-quote",
+            "text": "IT&#039;S"
+        },
+        {
+            "id": "escape-markup-from-argument",
+            "text": "&lt;b&gt; 1"
+        },
+        {
+            "id": "escape-double-encoded-entity",
+            "text": "&amp;amp;"
+        },
+        {
+            "id": "result-bool-true",
+            "text": "1"
+        },
+        {
+            "id": "result-bool-false",
+            "text": ""
+        },
+        {
+            "id": "result-integer",
+            "text": "3"
+        },
+        {
+            "id": "result-integer-then-string-filter",
+            "text": "3"
+        },
+        {
+            "id": "result-bool-then-string-filter",
+            "text": "1"
+        },
+        {
+            "id": "arg-colon-truncation",
+            "text": "abcdef"
+        },
+        {
+            "id": "arg-colon-inside-arguments",
+            "text": "a"
+        },
+        {
+            "id": "value-contains-the-chain-text",
+            "text": "JOHN"
+        },
+        {
+            "id": "value-pipe-arrives-in-data",
+            "text": "a|b"
+        },
+        {
+            "id": "arg-labeled",
+            "error": {
+                "class": "Error",
+                "message": "Undefined constant \"start\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "closure-then-filter",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected token \"(\", expecting \")\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "closure-arguments",
+            "error": {
+                "class": "ParseError",
+                "message": "syntax error, unexpected token \"|\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "or-or-logical",
+            "error": {
+                "class": "Error",
+                "message": "Method name must be a string",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "context-component-attribute",
+            "error": {
+                "class": "Error",
+                "message": "Undefined constant \"slug\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "context-component-bound-attribute",
+            "error": {
+                "class": "Error",
+                "message": "Undefined constant \"slug\"",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "filter-name-is-zero",
+            "error": {
+                "class": "TypeError",
+                "message": "Unsupported operand types: string | int",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "macro-has-macro-filter",
+            "text": ""
+        },
+        {
+            "id": "macro-has-macro-filter-defined",
+            "text": "1"
+        },
+        {
+            "id": "macro-flush-from-template",
+            "text": "1||"
+        },
+        {
+            "id": "macro-macro-from-template",
+            "error": {
+                "class": "ArgumentCountError",
+                "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::macro(), 1 passed and exactly 2 expected",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "macro-mixin-from-template",
+            "error": {
+                "class": "ReflectionException",
+                "message": "Class \"x\" does not exist",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "str-is-json-integer",
+            "text": ""
+        },
+        {
+            "id": "str-is-json-string",
+            "text": "1"
+        },
+        {
+            "id": "str-is-pattern-first",
+            "text": "1"
+        },
+        {
+            "id": "str-replace-search-first",
+            "text": "-"
+        },
+        {
+            "id": "str-plural-countable",
+            "text": "apples"
+        },
+        {
+            "id": "str-plural-prepend-count",
+            "text": "2 apples"
+        },
+        {
+            "id": "result-array",
+            "error": {
+                "class": "TypeError",
+                "message": "htmlspecialchars(): Argument #1 ($string) must be of type string, array given",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "date-relative-to-absolute",
+            "text": "2000-01-01"
+        },
+        {
+            "id": "date-with-offset",
+            "text": "1999-12-31"
+        },
+        {
+            "id": "date-invalid-calendar",
+            "text": "1999-03-03"
+        },
+        {
+            "id": "date-slash-datetime",
+            "text": "23:59:59"
+        },
+        {
+            "id": "date-day-first-dashes",
+            "text": "1999-12-31"
+        },
+        {
+            "id": "date-month-first-slashes",
+            "text": "1999-12-31"
+        },
+        {
+            "id": "date-month-name",
+            "text": "Friday 31 December"
+        },
+        {
+            "id": "date-with-offset-time",
+            "text": "21:59:59"
+        },
+        {
+            "id": "date-with-short-offset",
+            "text": "2000-01-01 04:59:59"
+        },
+        {
+            "id": "engine-or-or-in-value",
+            "text": "1"
+        },
+        {
+            "id": "str-markdown-echo",
+            "text": "&lt;p&gt;&lt;strong&gt;a&lt;/strong&gt;&lt;/p&gt;\n"
+        },
+        {
+            "id": "str-inline-markdown-echo",
+            "text": "&lt;strong&gt;a&lt;/strong&gt;\n"
+        },
+        {
+            "id": "macro-has-macro-non-string-value",
+            "error": {
+                "class": "TypeError",
+                "message": "Cannot access offset of type array in isset or empty",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "str-replace-value-is-the-search",
+            "text": "X"
+        },
+        {
+            "id": "str-is-value-is-not-the-pattern",
+            "text": ""
+        },
+        {
+            "id": "str-match-value-is-not-a-pattern",
+            "error": {
+                "class": "ErrorException",
+                "message": "preg_match(): Delimiter must not be alphanumeric, backslash, or NUL byte",
+                "wrapped": "Illuminate\\View\\ViewException"
+            }
+        },
+        {
+            "id": "str-match-value-is-the-pattern",
+            "text": "b"
+        },
+        {
+            "id": "str-remove-value-is-the-search",
+            "text": "b"
+        },
+        {
+            "id": "str-from-base64-binary",
+            "text": "�"
+        },
+        {
+            "id": "macro-has-macro-str-macro",
+            "text": ""
+        },
+        {
+            "id": "value-hostile-text-in-data",
+            "text": "a|b{{ x }}&lt;b&gt;&amp;"
+        }
+    ]
+}
