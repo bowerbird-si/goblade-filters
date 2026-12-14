@@ -147,6 +147,24 @@ func syntaxAt(at int, message string) error {
 // expression, for example Rewrite("name | trim"). Expressions without a pipe
 // are returned as supplied.
 func Rewrite(s string) (string, error) {
+	return rewriteQuoted(s, '"')
+}
+
+func rewritePreservingLines(s string) (string, error) {
+	lowered, err := rewriteQuoted(s, '"')
+	if err != nil || lowered == s {
+		return lowered, err
+	}
+	if diff := strings.Count(s, "\n") - strings.Count(lowered, "\n"); diff > 0 {
+		if len(lowered)+diff > maxFilterBytes {
+			return "", goblade.ErrLimit
+		}
+		lowered += strings.Repeat("\n", diff)
+	}
+	return lowered, nil
+}
+
+func rewriteQuoted(s string, quote byte) (string, error) {
 	if len(s) > maxFilterBytes {
 		return "", goblade.ErrLimit
 	}
@@ -154,9 +172,9 @@ func Rewrite(s string) (string, error) {
 		return s, nil
 	}
 	var (
-		pipes                         [maxStages + 1]int
-		count, depth, closureDepth    int
-		complete, filterName, closure bool
+		pipes                                   [maxStages + 1]int
+		count, depth, closureDepth              int
+		complete, filterName, closure, afterDot bool
 	)
 	for i := 0; i < len(s); {
 		b := s[i]
@@ -178,35 +196,42 @@ func Rewrite(s string) (string, error) {
 				i = len(s)
 			}
 			complete = true
+			afterDot = false
 		case closing(b) != 0:
 			depth++
 			complete = false
+			afterDot = false
 			i++
 		case b == ')' || b == ']' || b == '}':
 			depth--
 			complete = true
+			afterDot = false
 			i++
 		case b == '|' && closure && depth == closureDepth:
 			closure = false
 			complete = false
+			afterDot = false
 			i++
 		case b == '|' && byteAt(s, i+1) == '|':
 			i += 2
 			complete = false
+			afterDot = false
 		case b == '|' && !closure && depth == 0 && (complete || filterName):
 			if count == maxStages {
 				return "", goblade.ErrLimit
 			}
 			pipes[count] = i
 			count++
-			filterName, complete = true, false
+			filterName, complete, afterDot = true, false, false
 			i++
 			continue
 		case b == '|' && !complete && !closure:
 			closure, closureDepth = true, depth
+			afterDot = false
 			i++
 		case digit(b) || b == '.' && digit(byteAt(s, i+1)):
 			complete = true
+			afterDot = false
 			i++
 			for i < len(s) && (word(s[i]) || s[i] == '.' && byteAt(s, i+1) != '.') {
 				i++
@@ -217,8 +242,14 @@ func Rewrite(s string) (string, error) {
 			for i < len(s) && (word(s[i]) || s[i] >= 0x80) {
 				i++
 			}
-			complete = filterName || s[start:i] != "in"
+			if !filterName && s[start:i] == "in" && complete && !afterDot {
+				complete = false
+			} else {
+				complete = true
+			}
+			afterDot = false
 		default:
+			afterDot = b == '.'
 			complete = b == '?' && byteAt(s, i+1) != '?' && complete
 			if b == '?' && byteAt(s, i+1) == '?' {
 				i++
@@ -251,9 +282,10 @@ func Rewrite(s string) (string, error) {
 		if start == end {
 			return "", syntaxAt(pipes[i]+1+start, "expected a filter name after the pipe")
 		}
-		out.WriteString(", \"")
+		out.WriteString(", ")
+		out.WriteByte(quote)
 		out.WriteString(part[start:end])
-		out.WriteByte('"')
+		out.WriteByte(quote)
 		rest := trivia(part, end)
 		if rest < len(part) {
 			if part[rest] != ':' {

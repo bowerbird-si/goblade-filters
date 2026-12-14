@@ -64,7 +64,7 @@ func Extensions(opts ...Option) []goblade.Option {
 	return []goblade.Option{
 		goblade.WithShare(pipeHelper, f.pipe),
 		goblade.WithShare(echoHelper, f.echo),
-		goblade.WithEchoSourceTransform(Rewrite),
+		goblade.WithEchoSourceTransform(rewritePreservingLines),
 		goblade.WithPrecompilerContext(func(src goblade.Source, ctx goblade.PrecompilerContext) (string, error) {
 			namespaces := ctx.TagNamespaces()
 			if namespaces == nil {

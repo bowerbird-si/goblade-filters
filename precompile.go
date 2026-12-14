@@ -22,7 +22,7 @@ func compileTemplate(text string, namespaces map[string]string, all bool) (strin
 	}
 	s := sourceCompiler{text: text}
 	for i := 0; i < len(text) && s.err == nil; {
-		if next, ok := s.echoAt(i, all); ok {
+		if next, ok := s.echoAt(i, all, '"'); ok {
 			i = next
 			continue
 		}
@@ -60,7 +60,7 @@ func compileTemplate(text string, namespaces map[string]string, all bool) (strin
 
 // echoAt consumes an echo and records an edit only for an ordinary regular
 // echo. Escaped, raw and triple echoes keep their original expressions.
-func (s *sourceCompiler) echoAt(i int, rewrite bool) (int, bool) {
+func (s *sourceCompiler) echoAt(i int, rewrite bool, quote byte) (int, bool) {
 	t := s.text
 	if strings.HasPrefix(t[i:], "{{--") {
 		end := after(t, i+4, "--}}")
@@ -86,23 +86,25 @@ func (s *sourceCompiler) echoAt(i int, rewrite bool) (int, bool) {
 		return i, false
 	}
 	start := at + len(open)
+	if at != i {
+		if end := after(t, start, close); end >= 0 {
+			return end, true
+		}
+		return len(t), true
+	}
 	end := expressionEnd(t, start, close)
 	if end < 0 {
-		// Leave incomplete expressions to goblade. Lossless escaped echoes
-		// may still close at the first literal delimiter.
-		if at != i {
-			if end := after(t, start, close); end >= 0 {
-				return end, true
-			}
-		}
 		return len(t), true
 	}
 	if rewrite {
 		old := t[start:end]
-		lowered, err := Rewrite(old)
+		lowered, err := rewriteQuoted(old, quote)
 		if err != nil {
 			s.err = err
 		} else if lowered != old {
+			if diff := strings.Count(old, "\n") - strings.Count(lowered, "\n"); diff > 0 {
+				lowered += strings.Repeat("\n", diff)
+			}
 			if s.out.Len()+start-s.copied+len(lowered) > maxFilterBytes {
 				s.err = goblade.ErrLimit
 			} else {
@@ -149,7 +151,7 @@ func componentNameEnd(t string, start int, namespaces map[string]string) int {
 func (s *sourceCompiler) componentAttrs(i int) int {
 	t := s.text
 	for i < len(t) && s.err == nil {
-		if next, ok := s.echoAt(i, false); ok {
+		if next, ok := s.echoAt(i, false, '"'); ok {
 			i = next
 			continue
 		}
@@ -183,8 +185,20 @@ func (s *sourceCompiler) componentAttrs(i int) int {
 			continue
 		}
 		i++
-		for space(byteAt(t, i)) {
-			i++
+		for i < len(t) {
+			if space(t[i]) {
+				i++
+				continue
+			}
+			if strings.HasPrefix(t[i:], "{{--") {
+				end := after(t, i+4, "--}}")
+				if end < 0 {
+					return len(t)
+				}
+				i = end
+				continue
+			}
+			break
 		}
 		rewrite := !strings.HasPrefix(name, ":") || strings.HasPrefix(name, "::")
 		q := byteAt(t, i)
@@ -193,8 +207,12 @@ func (s *sourceCompiler) componentAttrs(i int) int {
 		} else {
 			i++
 		}
+		quote := byte('"')
+		if q == '"' {
+			quote = '\''
+		}
 		for i < len(t) && s.err == nil {
-			if next, ok := s.echoAt(i, rewrite); ok {
+			if next, ok := s.echoAt(i, rewrite, quote); ok {
 				i = next
 				continue
 			}
@@ -205,8 +223,9 @@ func (s *sourceCompiler) componentAttrs(i int) int {
 			if q == 0 && (space(t[i]) || t[i] == '>' || strings.HasPrefix(t[i:], "/>")) {
 				break
 			}
-			if q != 0 && t[i] == '\\' && i+1 < len(t) {
-				i++
+			if q != 0 && t[i] == '\\' && i+1 < len(t) && (t[i+1] == q || t[i+1] == '\\') {
+				i += 2
+				continue
 			}
 			i++
 		}

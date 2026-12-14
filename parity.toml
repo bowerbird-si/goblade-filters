@@ -565,7 +565,8 @@ tests = [
 [[ability]]
 id = "filter.arity"
 upstream = "missing and extra arguments to a built-in: ArgumentCountError and silent acceptance, as for a PHP user function"
-status = "covered"
+status = "diverged"
+reason = "Go's Apply(name, value, args...) requires the value argument in its signature instead of throwing a runtime ArgumentCountError when omitted; missing required filter arguments return ErrArgument and extra arguments are ignored as in PHP."
 tests = [
   "conformance_test.go::TestConformance",
   "filters_test.go::TestCoercion",
@@ -874,6 +875,7 @@ status = "covered"
 tests = [
   "conformance_test.go::TestConformance",
   "filters_test.go::TestEscaping",
+  "filters_test.go::TestGateRegressions",
   "testdata/cases/echo.json#result-bool-true",
   "testdata/cases/echo.json#result-integer-then-string-filter",
 ]

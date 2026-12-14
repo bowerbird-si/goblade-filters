@@ -239,18 +239,59 @@ func fold(s string) string {
 	return s
 }
 
+func splitISODateClock(input string) (string, string, bool) {
+	for i := 1; i+1 < len(input); i++ {
+		if (input[i] == 'T' || input[i] == 't') && digit(input[i-1]) && digit(input[i+1]) {
+			return input[:i], input[i+1:], true
+		}
+	}
+	return input, "", false
+}
+
+func titleCaseASCIIWords(s string) string {
+	var b []byte
+	inWord := false
+	for i := range len(s) {
+		c := s[i]
+		isUpper := c >= 'A' && c <= 'Z'
+		isLower := c >= 'a' && c <= 'z'
+		if isUpper || isLower {
+			want := c
+			if !inWord && isLower {
+				want = c - ('a' - 'A')
+			} else if inWord && isUpper {
+				want = c + ('a' - 'A')
+			}
+			if want != c {
+				if b == nil {
+					b = []byte(s)
+				}
+				b[i] = want
+			}
+			inWord = true
+		} else {
+			inWord = false
+		}
+	}
+	if b == nil {
+		return s
+	}
+	return string(b)
+}
+
 func absoluteDate(input string) time.Time {
 	epoch := time.Unix(0, 0).UTC()
 	if len(input) > 256 {
 		return epoch
 	}
-	date, clock, hasClock := strings.Cut(input, "T")
+	date, clock, hasClock := splitISODateClock(input)
 	if !hasClock {
 		date = input
 		if i := strings.LastIndexByte(date, ' '); i >= 0 && strings.Contains(date[i+1:], ":") {
 			date, clock = date[:i], date[i+1:]
 		}
 	}
+	normalizedDate := titleCaseASCIIWords(date)
 	// Use a four-digit layout before short-year layouts so years such as 0099 stay literal.
 	layouts := [...]string{
 		"2006-1-2", "2006/1/2", "2006.1.2", "2-1-2006", "2.1.2006", "1/2/2006", "20060102",
@@ -258,7 +299,7 @@ func absoluteDate(input string) time.Time {
 		"2-1-06", "2.1.06", "1/2/06", "2 Jan 06", "Jan 2 06", "Jan 2, 06",
 	}
 	for _, layout := range layouts {
-		parsed, err := time.Parse(layout, date)
+		parsed, err := time.Parse(layout, normalizedDate)
 		if err != nil {
 			continue
 		}

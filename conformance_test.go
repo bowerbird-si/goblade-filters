@@ -83,8 +83,7 @@ func TestConformance(t *testing.T) {
 				delete(rows, c.ID)
 				want := phpResult(t, raw)
 				got := runFixture(t, group, c, inputs.Defaults.Data)
-				match := sameFixtureResult(got, want) ||
-					(got.Kind == "argument" && want.Kind == "php-argument")
+				match := sameFixtureResult(got, want)
 				d, documented := differences[group][c.ID]
 				if documented {
 					delete(differences[group], c.ID)
@@ -162,12 +161,10 @@ func phpResult(t *testing.T, raw json.RawMessage) fixtureResult {
 	case row.Error != nil:
 		class := row.Error.Class[strings.LastIndexByte(row.Error.Class, '\\')+1:]
 		switch class {
-		case "ArgumentCountError", "ErrorException", "TypeError", "ValueError":
-			return fixtureResult{Kind: "php-argument"}
 		case "MissingBladeFilterException":
 			return fixtureResult{Kind: "missing", Message: row.Error.Message}
 		default:
-			return fixtureResult{Kind: "php-error", Message: row.Error.Class}
+			return fixtureResult{Kind: "php-error", Message: row.Error.Class + ": " + row.Error.Message}
 		}
 	case row.Text != nil:
 		return fixtureResult{Kind: "text", Text: row.Text}

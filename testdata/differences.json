@@ -121,6 +121,118 @@
         "message": "Apply requires the value position"
       },
       "reason": "The PHP direct call omits the value parameter. Go requires the value position in the Apply signature."
+    },
+    "substr-no-start": {
+      "php": {
+        "id": "substr-no-start",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::substr(), 1 passed and at least 2 expected"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"substr\": invalid Blade filter argument: substr requires a start offset"
+      },
+      "reason": "PHP raises ArgumentCountError when substr omits start; Go returns ErrArgument."
+    },
+    "substr-leading-numeric-string-start": {
+      "php": {
+        "id": "substr-leading-numeric-string-start",
+        "error": {
+          "class": "TypeError",
+          "message": "mb_substr(): Argument #2 ($start) must be of type int, string given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"substr\": invalid Blade filter argument: expected integer-compatible value, got string"
+      },
+      "reason": "PHP raises TypeError on non-numeric string start; Go returns ErrArgument."
+    },
+    "substr-huge-start": {
+      "php": {
+        "id": "substr-huge-start",
+        "error": {
+          "class": "TypeError",
+          "message": "mb_substr(): Argument #2 ($start) must be of type int, float given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"substr\": invalid Blade filter argument: expected integer-compatible value, got float64"
+      },
+      "reason": "PHP raises TypeError on out-of-range float start; Go returns ErrArgument."
+    },
+    "substr-list-value": {
+      "php": {
+        "id": "substr-list-value",
+        "error": {
+          "class": "TypeError",
+          "message": "mb_substr(): Argument #1 ($string) must be of type string, array given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"substr\": invalid Blade filter argument: expected string-compatible value, got []interface {}"
+      },
+      "reason": "PHP raises TypeError on array value; Go returns ErrArgument."
+    },
+    "substr-list-start": {
+      "php": {
+        "id": "substr-list-start",
+        "error": {
+          "class": "TypeError",
+          "message": "mb_substr(): Argument #2 ($start) must be of type int, array given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"substr\": invalid Blade filter argument: expected integer-compatible value, got []interface {}"
+      },
+      "reason": "PHP raises TypeError on array start offset; Go returns ErrArgument."
+    },
+    "currency-list-value": {
+      "php": {
+        "id": "currency-list-value",
+        "error": {
+          "class": "ErrorException",
+          "message": "Array to string conversion"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"currency\": invalid Blade filter argument: expected string-compatible value, got []interface {}"
+      },
+      "reason": "PHP raises ErrorException on array value; Go returns ErrArgument."
+    },
+    "trim-list-value": {
+      "php": {
+        "id": "trim-list-value",
+        "error": {
+          "class": "TypeError",
+          "message": "trim(): Argument #1 ($string) must be of type string, array given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"trim\": invalid Blade filter argument: expected string-compatible value, got []interface {}"
+      },
+      "reason": "PHP raises TypeError on array value; Go returns ErrArgument."
+    },
+    "substr-nbsp-numeric-string-start": {
+      "php": {
+        "id": "substr-nbsp-numeric-string-start",
+        "error": {
+          "class": "TypeError",
+          "message": "mb_substr(): Argument #2 ($start) must be of type int, string given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"substr\": invalid Blade filter argument: expected integer-compatible value, got string"
+      },
+      "reason": "PHP raises TypeError when start has leading NBSP; Go returns ErrArgument."
     }
   },
   "resolve": {
@@ -177,6 +289,76 @@
         "message": "filter \"fromBase64\": invalid Blade filter argument: base64 decoded to invalid UTF-8"
       },
       "reason": "PHP's `fromBase64` returns the decoded bytes, here one byte that is not UTF-8. The engine decodes to text and fails on it."
+    },
+    "upper-list": {
+      "php": {
+        "id": "upper-list",
+        "error": {
+          "class": "TypeError",
+          "message": "mb_strtoupper(): Argument #1 ($string) must be of type string, array given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"upper\": invalid Blade filter argument: expected string-compatible value, got []interface {}"
+      },
+      "reason": "PHP raises TypeError on array value; Go returns ErrArgument."
+    },
+    "repeat-null-value": {
+      "php": {
+        "id": "repeat-null-value",
+        "error": {
+          "class": "TypeError",
+          "message": "Illuminate\\Support\\Str::repeat(): Argument #1 ($string) must be of type string, null given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"repeat\": invalid Blade filter argument"
+      },
+      "reason": "PHP raises TypeError on null string for Str::repeat; Go returns ErrArgument."
+    },
+    "take-null-limit": {
+      "php": {
+        "id": "take-null-limit",
+        "error": {
+          "class": "TypeError",
+          "message": "Illuminate\\Support\\Str::take(): Argument #2 ($limit) must be of type int, null given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"take\": invalid Blade filter argument"
+      },
+      "reason": "PHP raises TypeError on null limit for Str::take; Go returns ErrArgument."
+    },
+    "deduplicate-null": {
+      "php": {
+        "id": "deduplicate-null",
+        "error": {
+          "class": "TypeError",
+          "message": "Illuminate\\Support\\Str::deduplicate(): Argument #1 ($string) must be of type string, null given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"deduplicate\": invalid Blade filter argument"
+      },
+      "reason": "PHP raises TypeError on null string for Str::deduplicate; Go returns ErrArgument."
+    },
+    "repeat-word-times": {
+      "php": {
+        "id": "repeat-word-times",
+        "error": {
+          "class": "TypeError",
+          "message": "Illuminate\\Support\\Str::repeat(): Argument #2 ($times) must be of type int, string given"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"repeat\": invalid Blade filter argument"
+      },
+      "reason": "PHP raises TypeError on non-numeric times for Str::repeat; Go returns ErrArgument."
     }
   },
   "echo": {
@@ -885,6 +1067,51 @@
         "text": "1"
       },
       "reason": "PHP's `hasMacro` answers for the macros of `BladeFilters` only, so it does not see a `Str` macro. In the port a `Str` macro is a custom filter, which `hasMacro` sees."
+    },
+    "arg-substr-missing-start": {
+      "php": {
+        "id": "arg-substr-missing-start",
+        "error": {
+          "class": "ArgumentCountError",
+          "message": "Too few arguments to function Pine\\BladeFilters\\BladeFilters::substr(), 1 passed and at least 2 expected",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"substr\": invalid Blade filter argument: substr requires a start offset"
+      },
+      "reason": "PHP raises ArgumentCountError wrapped in ViewException; Go returns ErrArgument."
+    },
+    "result-array": {
+      "php": {
+        "id": "result-array",
+        "error": {
+          "class": "TypeError",
+          "message": "htmlspecialchars(): Argument #1 ($string) must be of type string, array given",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "filter \"ucsplit\" result: invalid Blade filter argument: expected string-compatible value, got []string"
+      },
+      "reason": "PHP fails when htmlspecialchars receives an array; Go returns ErrArgument when the final echo result is not string-compatible."
+    },
+    "str-match-value-is-not-a-pattern": {
+      "php": {
+        "id": "str-match-value-is-not-a-pattern",
+        "error": {
+          "class": "ErrorException",
+          "message": "preg_match(): Delimiter must not be alphanumeric, backslash, or NUL byte",
+          "wrapped": "Illuminate\\View\\ViewException"
+        }
+      },
+      "go": {
+        "kind": "argument",
+        "message": "invalid PHP regex delimiter"
+      },
+      "reason": "PHP raises ErrorException on invalid regex delimiter; Go returns ErrArgument."
     }
   },
   "compile": {
@@ -1181,9 +1408,9 @@
       },
       "go": {
         "kind": "text",
-        "text": "{{gobladeFiltersEcho(('a b'), \"slug\")}}"
+        "text": "{{gobladeFiltersEcho(('a b'), \"slug\")\n\n\n}}"
       },
-      "reason": "PHP's outer regex has no `s` flag, so an echo that spans lines is never filtered. The port filters it."
+      "reason": "The compiler emits goblade helper calls with Go argument syntax and preserves line count."
     },
     "transform-adjacent-echos": {
       "php": {
@@ -1269,9 +1496,9 @@
       },
       "go": {
         "kind": "text",
-        "text": "<x-alert title=\"{{gobladeFiltersEcho(($a), \"upper\")}}\" />"
+        "text": "<x-alert title=\"{{gobladeFiltersEcho(($a), 'upper')}}\" />"
       },
-      "reason": "The compiler emits goblade helper calls with Go argument syntax."
+      "reason": "The compiler emits goblade helper calls with Go argument syntax and opposite quotes inside HTML component attributes."
     },
     "transform-directive-argument": {
       "php": {

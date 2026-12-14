@@ -2,6 +2,7 @@ package filters
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
@@ -259,4 +260,112 @@ func TestExactLowering(t *testing.T) {
 			t.Errorf("Rewrite(%q) error = %v", s, err)
 		}
 	}
+}
+
+func TestGateRegressions(t *testing.T) {
+	t.Run("escaped-echo-linear-precompile", func(t *testing.T) {
+		src := strings.Repeat("@{{ // }}", 16000) + "|"
+		got, err := Precompile(goblade.Source{Text: src})
+		if err != nil || got != src {
+			t.Fatalf("Precompile failed: err=%v, changed=%v", err, got != src)
+		}
+	})
+
+	t.Run("component-interpolation-parity", func(t *testing.T) {
+		e := goblade.New(append(Extensions(), goblade.WithLoader(goblade.MemoryLoader(map[string]string{
+			"components.card": "[{{ title }}]",
+		})))...)
+		for _, tc := range []struct{ tpl, want string }{
+			{`<x-card title="\{{ x | upper }}"/>`, `[\HI]`},
+			{`<x-card title="\@{{ x | upper }}"/>`, `[\{{ x | upper }}]`},
+			{`<x-card title={{-- note --}}"hello {{ x | upper }}"/>`, `[hello HI]`},
+		} {
+			got, err := e.RenderString(tc.tpl, map[string]any{"x": "hi"})
+			if err != nil || got != tc.want {
+				t.Errorf("%s: got %q, %v; want %q", tc.tpl, got, err, tc.want)
+			}
+		}
+	})
+
+	t.Run("in-identifier-and-property", func(t *testing.T) {
+		e := goblade.New(Extensions()...)
+		for _, tc := range []struct {
+			tpl  string
+			data map[string]any
+			want string
+		}{
+			{"{{ in | upper }}", map[string]any{"in": "abc"}, "ABC"},
+			{"{{ p.in | upper }}", map[string]any{"p": map[string]any{"in": "abc"}}, "ABC"},
+			{"{{ p?.in | upper }}", map[string]any{"p": map[string]any{"in": "abc"}}, "ABC"},
+		} {
+			got, err := e.RenderString(tc.tpl, tc.data)
+			if err != nil || got != tc.want {
+				t.Errorf("%s: got %q, %v; want %q", tc.tpl, got, err, tc.want)
+			}
+		}
+	})
+
+	t.Run("diagnostic-line-preserved", func(t *testing.T) {
+		e := goblade.New(Extensions()...)
+		_, err := e.RenderString("{{\n x\n | upper\n }}\n{{ 1 + }}", map[string]any{"x": "hi"})
+		var ge *goblade.Error
+		if !errors.As(err, &ge) || ge.Line != 5 {
+			t.Fatalf("got err=%v (line=%v); want line 5", err, ge)
+		}
+	})
+
+	t.Run("str-defaults-and-coercion", func(t *testing.T) {
+		e := goblade.New(Extensions()...)
+		for _, tc := range []struct{ tpl, want string }{
+			{"{{ 'abc' | limit }}", "abc"},
+			{"{{ 'abc' | limit:'1' }}", "a..."},
+			{"{{ 'hello world' | words }}", "hello world"},
+			{"{{ 'hello world' | words:'1' }}", "hello..."},
+			{"{{ 'hello world' | excerpt }}", "hello world"},
+		} {
+			got, err := e.RenderString(tc.tpl, nil)
+			if err != nil || got != tc.want {
+				t.Errorf("%s: got %q, %v; want %q", tc.tpl, got, err, tc.want)
+			}
+		}
+	})
+
+	t.Run("uppercase-month-date", func(t *testing.T) {
+		got, err := New().Apply("date", "1 OCTOBER 2024")
+		if err != nil || got != "2024-10-01" {
+			t.Fatalf("Apply(date, 1 OCTOBER 2024) = %v, %v; want 2024-10-01", got, err)
+		}
+	})
+
+	t.Run("typed-intermediate-value", func(t *testing.T) {
+		reg := New()
+		if err := reg.Register("typeName", func(v any, _ ...any) (any, error) {
+			return fmt.Sprintf("%T", v), nil
+		}); err != nil {
+			t.Fatal(err)
+		}
+		e := goblade.New(Extensions(WithFilters(reg))...)
+		got, err := e.RenderString("{{ 'abc' | length | typeName }}", nil)
+		if err != nil || got != "int" {
+			t.Fatalf("got %q, %v; want int", got, err)
+		}
+	})
+
+	t.Run("bounded-intermediate-work", func(t *testing.T) {
+		reg := New()
+		big := strings.Repeat("a", 5000)
+		if _, err := reg.Apply("deduplicate", big, strings.Repeat("$0", 2000)); !errors.Is(err, goblade.ErrLimit) {
+			t.Fatalf("deduplicate: got %v, want ErrLimit", err)
+		}
+		if _, err := reg.Apply("ucwords", big, strings.Repeat(" ", 2000)); !errors.Is(err, goblade.ErrLimit) {
+			t.Fatalf("ucwords: got %v, want ErrLimit", err)
+		}
+		bigMap := make(map[string]any, 2000)
+		for i := range 2000 {
+			bigMap[fmt.Sprintf("k%d", i)] = "v"
+		}
+		if _, err := reg.Apply("swap", bigMap, big); !errors.Is(err, goblade.ErrLimit) {
+			t.Fatalf("swap: got %v, want ErrLimit", err)
+		}
+	})
 }

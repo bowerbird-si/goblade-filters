@@ -19,7 +19,9 @@ func PrecompileWith(opts ...filters.Option) func(goblade.Source) (string, error)
 
 // BladeOption installs the BladeFilters provider on an existing Blade
 // package, for example blade.Package(BladeOption(filters.WithFilters(registry))).
-// Supply application precompiler passes with filters.WithPrecompiler.
+// GoBlade v0.8.0 keeps a single adapter precompiler slot, so do not also pass
+// blade.WithPrecompiler; supply application precompiler passes with
+// filters.WithPrecompiler instead.
 func BladeOption(opts ...filters.Option) blade.Option {
 	return compose(
 		blade.WithExtensions(filters.Extensions(opts...)...),
@@ -29,6 +31,8 @@ func BladeOption(opts ...filters.Option) blade.Option {
 
 // Package installs goblade with BladeFilters, for example
 // Package([]blade.Option{blade.WithFS(views)}, filters.WithFilters(registry)).
+// Do not pass blade.WithPrecompiler inside bladeOpts; pass application
+// precompiler passes with filters.WithPrecompiler instead.
 func Package(bladeOpts []blade.Option, opts ...filters.Option) framework.Package {
 	return blade.Package(append(slices.Clone(bladeOpts), BladeOption(opts...))...)
 }

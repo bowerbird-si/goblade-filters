@@ -47,7 +47,7 @@ Follows [conedevelopment/blade-filters](https://github.com/conedevelopment/blade
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| core | 81 | 49 | 31 | 1 | 546 | 2026-12-14 |
+| core | 81 | 48 | 32 | 1 | 546 | 2026-12-14 |
 
 Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/goblade-filters/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
@@ -73,7 +73,7 @@ See the [guide](https://github.com/bowerbird-si/goblade-filters/blob/main/docs/i
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-12 tests · 546 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+13 tests · 546 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

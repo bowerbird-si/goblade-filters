@@ -83,7 +83,11 @@ var extraStr = map[string]Func{
 		if err != nil {
 			return nil, err
 		}
-		s, _ := str.Deduplicate(v.(string), pattern)
+		text := v.(string)
+		if len(pattern) > 1 && len(text) > maxFilterBytes/len(pattern) {
+			return nil, goblade.ErrLimit
+		}
+		s, _ := str.Deduplicate(text, pattern)
 		return s, nil
 	},
 	"doesntendwith":   negateStr("endsWith"),
@@ -164,7 +168,11 @@ var extraStr = map[string]Func{
 		if err != nil {
 			return nil, err
 		}
-		s, _ := str.Ucwords(v.(string), sep)
+		text := v.(string)
+		if len(sep) > 1 && len(text) > maxFilterBytes/len(sep) {
+			return nil, goblade.ErrLimit
+		}
+		s, _ := str.Ucwords(text, sep)
 		return s, nil
 	},
 	"wordcount": func(v any, a ...any) (any, error) {
@@ -336,6 +344,9 @@ func runStr(ctx context.Context, key, method string, extra Func, value any, args
 		if err != nil {
 			return nil, err
 		}
+		if err := checkSwapBudget(value, len(s)); err != nil {
+			return nil, err
+		}
 		return callStr(ctx, method, []any{value, s})
 	}
 	s, err := boundedText(value)
@@ -366,7 +377,55 @@ func runStr(ctx context.Context, key, method string, extra Func, value any, args
 		}
 		args = []any{n}
 	}
+	switch key {
+	case "limit", "words":
+		if len(args) == 0 {
+			args = []any{100}
+		} else {
+			n, err := requiredInt(args[0])
+			if err != nil {
+				return nil, err
+			}
+			args = append([]any{n}, args[1:]...)
+		}
+	case "excerpt":
+		if len(args) == 0 {
+			args = []any{""}
+		}
+	}
 	return callStr(ctx, method, append([]any{s}, args...))
+}
+
+func checkSwapBudget(mapping any, subjectLen int) error {
+	v := reflect.ValueOf(mapping)
+	if !v.IsValid() || v.Kind() != reflect.Map {
+		return nil
+	}
+	if v.Len() > format.DefaultLimits().MaxCollectionItems {
+		return goblade.ErrLimit
+	}
+	if subjectLen > 0 && v.Len() > maxFilterBytes/subjectLen {
+		return goblade.ErrLimit
+	}
+	total := 0
+	iter := v.MapRange()
+	for iter.Next() {
+		if iter.Key().Kind() == reflect.String {
+			total += iter.Key().Len()
+		}
+		if val := iter.Value(); val.IsValid() {
+			if val.Kind() == reflect.Interface {
+				val = val.Elem()
+			}
+			if val.IsValid() && val.Kind() == reflect.String {
+				total += val.Len()
+			}
+		}
+		if total > maxFilterBytes {
+			return goblade.ErrLimit
+		}
+	}
+	return nil
 }
 
 func callStr(ctx context.Context, method string, args []any) (any, error) {
