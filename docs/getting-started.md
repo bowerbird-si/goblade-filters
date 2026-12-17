@@ -4,7 +4,7 @@ Install goblade-filters, attach it to a goblade engine and render an escaped ech
 
 ## Install
 
-Use Go 1.27 or later. This version targets goblade 0.8.
+Use Go 1.27 or later. This version targets goblade 0.9.
 
 ```sh
 go get github.com/bowerbird-si/goblade-filters
